@@ -13,6 +13,11 @@ API token roles (for automation, not human user accounts):
 - `operator`
 - `read-only`
 
+Current UI behavior:
+
+- The user creation dropdown currently offers `admin` and `domain-admin`.
+- `operator` and `read-only` are selected in API token management.
+
 ## Team recommendations
 
 - Avoid day-to-day work with the main admin account
