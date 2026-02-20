@@ -1,28 +1,28 @@
-# Erste Anmeldung und Grundeinrichtung
+# First Login and Initial Setup
 
-## 1. Bootstrap-Login
+## 1) Bootstrap login
 
-- Logge dich mit den Werten aus `DOMNEX_BOOTSTRAP_USER/PASSWORD` ein.
+- Log in with `DOMNEX_BOOTSTRAP_USER` and `DOMNEX_BOOTSTRAP_PASSWORD`.
 
-## 2. Sofortmassnahmen
+## 2) Immediate actions
 
-- Aendere das Admin-Passwort
-- Lege mindestens einen zweiten Admin an
-- Notiere sichere Zugangsdaten im Passwort-Manager
+- Change the admin password
+- Create at least one additional admin account
+- Store credentials in a password manager
 
-## 3. Einstellungen pruefen
+## 3) Check runtime settings
 
 In `Settings`:
 
 - `ACME Email`
-- `ACME Staging` (nur Testbetrieb)
-- `Public IPv4` (bei Multi-WAN ggf. manuell setzen)
-- `Base Domain` (fuer `admin.<domain>`)
+- `ACME Staging` (testing only)
+- `Public IPv4` (override manually for multi-WAN if needed)
+- `Base Domain` (used for `admin.<domain>`)
 
-## 4. Optional: Cloudflare Token
+## 4) Optional: Cloudflare token
 
-- Hinterlege den Token in `Settings`, falls Cloudflare genutzt wird
+- Add the token in `Settings` if you use Cloudflare automation
 
-## 5. Service neu laden
+## 5) Reload service
 
-- Nutze den Reload-Button in der UI, wenn noetig
+- Use the reload button in the UI when needed

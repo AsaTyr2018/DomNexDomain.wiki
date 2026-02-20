@@ -1,31 +1,31 @@
-# Sicherheits-Best-Practices
+# Security Best Practices
 
-## 1) Admin-Zugriff einschränken
+## 1) Restrict admin access
 
-Nutze `DOMNEX_ADMIN_ALLOWED_CIDRS` strikt.
+Use `DOMNEX_ADMIN_ALLOWED_CIDRS` strictly.
 
-## 2) Nur noetige Ports
+## 2) Expose only required ports
 
-- Extern in der Regel nur `80` und `443`
-- Admin-Port nur intern oder stark gefiltert
+- External: usually only `80` and `443`
+- Admin port: keep internal or tightly restricted
 
-## 3) Passwoerter und Tokens
+## 3) Passwords and tokens
 
-- Lange, zufaellige Passwoerter
-- Tokens regelmaessig rotieren
-- Niemals Tokens in Screenshots/Chats teilen
+- Use long random passwords
+- Rotate tokens regularly
+- Never share tokens in chats or screenshots
 
-## 4) Least Privilege
+## 4) Least privilege
 
-- Domain-Admins statt globaler Admins
-- API-Tokens nur mit minimalen Scopes
+- Prefer domain-admin over global admin
+- Use minimal token scopes
 
-## 5) Interne Upstreams absichern
+## 5) Secure internal upstreams
 
-- Wenn moeglich internes TLS
-- `No TLS Verify` nur wenn technisch notwendig
+- Use internal TLS when possible
+- Use `No TLS Verify` only when technically necessary
 
-## 6) Audits ernst nehmen
+## 6) Watch audit signals
 
-- Login-Fehler beobachten
-- Unerwartete Aenderungen sofort pruefen
+- Monitor failed logins
+- Investigate unexpected configuration changes quickly

@@ -1,33 +1,33 @@
-# API-Tokens und Automation
+# API Tokens and Automation
 
-## Wofuer?
+## Purpose
 
-Fuer Skripte, CI/CD oder externe Automatisierung.
+Use API tokens for scripts, CI/CD, and external automation.
 
-## Token-Erstellung
+## Token creation
 
 In `API Management`:
 
 - Name
-- Rolle
-- Rechte (global/domain/system read/write)
-- Optionale Domain-Einschraenkung
-- Ablaufzeit (TTL)
+- Role
+- Permissions (global/domain/system read/write)
+- Optional domain scope
+- Expiration (TTL)
 
-## Sicherheit
+## Security
 
-- Token wird nur einmal komplett angezeigt
-- Danach sicher speichern (Passwort-Manager/Secret Store)
-- Nur minimal noetige Rechte vergeben
+- Token value is shown only once at creation time
+- Store it securely (password manager or secret vault)
+- Grant only minimal required permissions
 
-## API-Dokumentation
+## API documentation
 
-- In der WebUI gibt es eine eigene `API Docs` Seite
-- Dort sind Endpunkte mit Beispielen aufgefuehrt
+- Built-in `API Docs` page in the Web UI
+- Includes endpoint examples
 
-## Basis-Prinzip
+## Basic rule
 
-- Keine ungeschuetzte Write-API
-- Bearer Token im Header:
+- No unauthenticated write API
+- Use Bearer auth header:
 
 `Authorization: Bearer <token>`

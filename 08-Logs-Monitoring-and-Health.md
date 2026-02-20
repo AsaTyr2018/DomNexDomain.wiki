@@ -1,30 +1,30 @@
-# Logs, Monitoring und Health
+# Logs, Monitoring, and Health
 
-## Logs in der UI
+## Logs in the UI
 
-Die Log-Seite zeigt:
+The logs page includes:
 
-- Login-Fehler
-- Konfigurationsaenderungen
-- Sicherheitsrelevante Aktionen
+- Failed login attempts
+- Configuration changes
+- Security-relevant actions
 
-Filter:
+Filters:
 
-- nach Actor
-- nach Action
-- freie Suche
+- by actor
+- by action
+- free-text search
 
-## Health in der UI
+## Health in the UI
 
-- Dashboard mit Status/Gauges
-- Domain/Subdomain-Checks
-- HA-Warnungen nur bei echten Ausfaellen
+- Dashboard with status gauges
+- Domain/subdomain checks
+- HA alerts only when backends are actually offline
 
 ## Prometheus
 
-- `/metrics` Endpoint intern verfuegbar
-- Beispiele:
-  - Request-Counter
-  - Fehler-Counter
-  - Proxy-Requests
-  - Geo-Blocks
+- Internal `/metrics` endpoint
+- Example metrics:
+  - request counters
+  - failure counters
+  - proxy request counters
+  - geo block counters

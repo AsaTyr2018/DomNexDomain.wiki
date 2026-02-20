@@ -1,24 +1,24 @@
-# Backup und Restore
+# Backup and Restore
 
-## Was sichern?
+## What to back up
 
-- `/var/lib/domnexdomain/` (SQLite DB, Keys, ACME Cache)
-- optional `/etc/domnexdomain/`
+- `/var/lib/domnexdomain/` (SQLite DB, keys, ACME cache)
+- Optional: `/etc/domnexdomain/`
 
-## Minimaler Backup-Plan
+## Minimal backup plan
 
-- taegliches Backup von `/var/lib/domnexdomain/`
-- Aufbewahrung mindestens 7-14 Tage
+- Daily backup of `/var/lib/domnexdomain/`
+- Keep at least 7-14 days retention
 
-## Restore (Grundprinzip)
+## Restore flow
 
-1. Service stoppen
-2. Backup zurueckspielen
-3. Rechte pruefen (`domnexdomain` User)
-4. Service starten
-5. Login und wichtige Subdomains testen
+1. Stop the service
+2. Restore backup files
+3. Verify file ownership (`domnexdomain` user)
+4. Start the service
+5. Validate login and critical subdomains
 
-## Wichtig
+## Important
 
-- Ohne Key-Datei sind verschluesselte Secrets nicht lesbar
-- Backup von DB + Key immer gemeinsam betrachten
+- Encrypted secrets require the key file
+- Always treat DB and key file as a pair

@@ -1,41 +1,41 @@
-# Schnellstart (10 Minuten)
+# Quick Start (10 Minutes)
 
-## Ziel
+## Goal
 
-Du willst schnell eine Domain und eine Subdomain online bringen.
+Get one domain and one subdomain online quickly.
 
-## Voraussetzungen
+## Prerequisites
 
-- DomNexDomain laeuft bereits als Service
-- Ports `80` und `443` sind auf deinen Server weitergeleitet
-- Du kannst die WebUI erreichen
+- DomNexDomain is already running as a service
+- Ports `80` and `443` are forwarded to your server
+- You can access the Web UI
 
-## Schritt 1: Einloggen
+## Step 1: Log in
 
-- Oeffne die Admin-Oberflaeche
-- Logge dich mit deinem Admin-Konto ein
+- Open the admin UI
+- Sign in with your admin account
 
-## Schritt 2: Domain anlegen
+## Step 2: Add a domain
 
-- Gehe zu `Domains`
-- Starte den Domain-Wizard
-- Waehle deinen Provider (`Cloudflare`, `Strato`, `manual`)
-- Folge den DNS-Hinweisen
+- Go to `Domains`
+- Start the Domain Wizard
+- Choose your provider (`Cloudflare`, `Strato`, `manual`)
+- Follow the DNS instructions
 
-## Schritt 3: Subdomain anlegen
+## Step 3: Add a subdomain
 
-- Gehe zu `Subdomains`
-- Waehle eine bereits angelegte Domain
-- Trage Subdomain-Name ein (z. B. `app`)
-- Trage internes Ziel ein (z. B. `http://192.168.1.20:3000`)
-- Wizard wartet auf gruene Checks, dann `Create`
+- Go to `Subdomains`
+- Select an existing domain
+- Enter a subdomain name (for example `app`)
+- Enter an internal target (for example `http://192.168.1.20:3000`)
+- Wait for green checks, then click `Create`
 
-## Schritt 4: Test
+## Step 4: Verify
 
-- Oeffne `https://<subdomain>.<deine-domain>`
-- Wenn die Seite laedt, ist alles korrekt
+- Open `https://<subdomain>.<your-domain>`
+- If the page loads, setup is complete
 
-## Nächster sinnvoller Schritt
+## Recommended next step
 
-- Aktiviere optional `Auth Page` fuer sensible Dienste
-- Lege weitere Benutzer statt nur `admin` an
+- Enable `Auth Page` for sensitive services
+- Create additional user accounts instead of using only `admin`

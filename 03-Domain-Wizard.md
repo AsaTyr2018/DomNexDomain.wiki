@@ -1,33 +1,33 @@
-# Domain-Assistent
+# Domain Wizard
 
-## Was macht der Assistent?
+## What it does
 
-Er fuehrt dich durch:
+The wizard guides you through:
 
-- Basisdaten (Domain, Provider)
-- DNS-Hinweise je Provider
-- Automatische Preflight-Pruefungen
+- Basic domain/provider setup
+- Provider-specific DNS instructions
+- Automatic preflight checks
 
-## Provider-Varianten
+## Provider modes
 
-- `Cloudflare`: API kann DNS-Eintraege automatisch setzen
-- `Strato`: DNS meist manuell im Provider-Panel
-- `manual`: komplette DNS-Pflege manuell
+- `Cloudflare`: API can provision DNS records automatically
+- `Strato`: DNS is usually managed manually in provider portal
+- `manual`: full DNS management by you
 
-## Wichtige Checks
+## Key checks
 
 - `public_ipv4`
 - `apex_dns_resolves`
 - `apex_points_to_server`
-- bei Cloudflare zusaetzlich API/Zone Checks
+- Additional Cloudflare API/zone checks
 
-## Typische Fehler
+## Common issues
 
-- Domain zeigt auf falsche IP
-- Router-Portweiterleitung fehlt
-- Zone-ID/Token passt nicht
+- Domain points to the wrong IP
+- Missing router port forwarding
+- Zone ID or token permissions are incorrect
 
-## Loeschen von Domains
+## Deleting domains
 
-- Geht ueber `Domains` -> `Delete`
-- Vorher ggf. aktive Subdomains entfernen
+- Use `Domains` -> `Delete`
+- Remove active subdomains first when required

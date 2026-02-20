@@ -1,19 +1,19 @@
-# Subdomain-Einstellungen
+# Subdomain Settings
 
-In `Subdomains` -> `Edit` kannst du jede Subdomain einzeln verwalten.
+In `Subdomains` -> `Edit`, you can manage each subdomain in detail.
 
 ## A) General Routing
 
-- Upstream URL aendern
-- `No TLS Verify` aktivieren (nur fuer self-signed interne Ziele)
-- HA aktivieren/deaktivieren
-- Backends mit Name + URL pflegen
+- Change upstream URL
+- Enable `No TLS Verify` (for internal self-signed targets)
+- Enable/disable HA
+- Manage backend name + URL entries
 
-## B) Auth Page (vorgelagerte Login-Seite)
+## B) Auth Page (pre-access login page)
 
-- Aktivieren fuer sensible Dienste
-- Eigene Zugangsdaten je Subdomain
-- Nicht mit Admin-Login verwechseln
+- Enable for sensitive services
+- Dedicated credentials per subdomain
+- Not the same as admin credentials
 
 ## C) GeoIP Access Policy
 
@@ -21,22 +21,22 @@ In `Subdomains` -> `Edit` kannst du jede Subdomain einzeln verwalten.
 - `Allow List Countries`
 - `Deny List Countries`
 
-Beispiele:
+Examples:
 
-- Nur DACH erlauben: `allow` + `DE,AT,CH`
-- Bestimmte Laender sperren: `deny` + Codes
+- Allow only DACH: `allow` + `DE,AT,CH`
+- Block specific countries: `deny` + country codes
 
-Hinweise:
+Notes:
 
-- Presets wie `EU`, `DACH`, `North America` helfen beim Befuellen
-- Lokal/private Clients werden als `LOCAL` behandelt
+- Presets like `EU`, `DACH`, `North America` are available
+- Local/private clients are treated as `LOCAL`
 
 ## D) Diagnostics
 
-Badges zeigen direkt:
+Badges show:
 
 - DNS
 - HTTP
 - HTTPS
 - TLS
-- bei HA auch `Hosts Online x/x`
+- For HA: `Hosts Online x/x`

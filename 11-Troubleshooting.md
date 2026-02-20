@@ -1,40 +1,40 @@
-# Fehlerbehebung
+# Troubleshooting
 
-## A) Login geht auf Admin-Domain nicht
+## A) Login works on local admin port, but not on admin domain
 
-Moeglich:
+Possible reasons:
 
-- `DOMNEX_ADMIN_ALLOWED_CIDRS` blockt Quell-IP
-- DNS zeigt auf falsche IP
-- Browser hat alte Cookies
+- `DOMNEX_ADMIN_ALLOWED_CIDRS` blocks source IP
+- DNS points to wrong address
+- Browser has stale cookies
 
-## B) Domain-Preflight rot
+## B) Domain preflight is red
 
-Pruefen:
+Check:
 
-- richtige Public IPv4
-- DNS-A/AAAA Eintraege
-- Router-Portweiterleitung 80/443
-- Cloudflare Token/Zone
+- correct public IPv4
+- DNS A/AAAA records
+- router forwarding for 80/443
+- Cloudflare token/zone permissions
 
-## C) Subdomain erreichbar, aber Status gelb/rot
+## C) Subdomain works, but status stays yellow/red
 
-- DNS noch nicht ueberall propagiert
-- Zertifikat noch in Ausstellung
-- Upstream antwortet instabil
+- DNS propagation still in progress
+- certificate issuance still running
+- upstream service is unstable
 
-## D) Cloudflare Auto-Setup klappt nicht
+## D) Cloudflare auto-setup fails
 
-- Token-Rechte pruefen
-- Zone-ID pro Domain korrekt hinterlegen
+- verify token scopes
+- verify per-domain zone ID
 
-## E) HA meldet Ausfall
+## E) HA reports backend offline
 
-- Backend URL/Port pruefen
-- Dienst auf Zielserver pruefen
-- TLS-Option passend setzen
+- verify backend URL/port
+- verify service status on target host
+- verify TLS setting (`No TLS Verify`) matches backend cert setup
 
-## Hilfreiche Befehle
+## Useful commands
 
 - `systemctl status domnexdomain`
 - `journalctl -u domnexdomain -f`

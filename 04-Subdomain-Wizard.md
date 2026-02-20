@@ -1,27 +1,27 @@
-# Subdomain-Assistent
+# Subdomain Wizard
 
-## Eingaben
+## Inputs
 
-- Domain (Dropdown aus vorhandenen Domains)
-- Subdomain-Name (z. B. `music`)
-- Ziel (Upstream), z. B. `http://192.168.1.50:8080`
+- Domain (dropdown from configured domains)
+- Subdomain name (for example `music`)
+- Upstream target (for example `http://192.168.1.50:8080`)
 
-## Mit oder ohne HA
+## With or without HA
 
-- Ohne HA: ein Zielserver
-- Mit HA: mehrere Backends + Modus (`failover` oder `round_robin`)
+- Non-HA: one target server
+- HA: multiple backends + mode (`failover` or `round_robin`)
 
-## Auto-Checks (kein manueller Knopf noetig)
+## Automatic checks
 
-- Domain vorhanden
-- FQDN noch frei
-- Upstream erreichbar
-- DNS/Cloudflare Voraussetzungen
+- Domain exists
+- FQDN is available
+- Upstream is reachable
+- DNS/Cloudflare prerequisites are satisfied
 
-Nur bei gruenen Checks wird `Create` aktiv.
+`Create` is enabled only when required checks are green.
 
-## Ergebnis
+## Result
 
-- DomNexDomain legt Route an
-- Bei Cloudflare kann DNS automatisch gesetzt werden
-- Zertifikatsprozess startet asynchron
+- DomNexDomain creates the route
+- With Cloudflare, DNS can be provisioned automatically
+- Certificate flow starts asynchronously

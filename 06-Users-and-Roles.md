@@ -1,26 +1,26 @@
-# Benutzer und Rollen
+# Users and Roles
 
-## Rollen
+## Roles
 
-- `admin`: voller Zugriff auf alles
-- `domain-admin`: nur zugewiesene Domains/Subdomains
-- `operator`: technische Bedienung ohne volle Admin-Rechte
-- `read-only`: nur lesen
+- `admin`: full access
+- `domain-admin`: only assigned domains/subdomains
+- `operator`: operational control without full admin rights
+- `read-only`: view only
 
-## Empfehlung fuer Teams
+## Team recommendations
 
-- Alltagsarbeit nicht mit dem Haupt-Admin
-- Pro Person ein eigenes Konto
-- Domain-Admins nur fuer benoetigte Domains
+- Avoid day-to-day work with the main admin account
+- Use one account per person
+- Assign only required domains to domain-admin users
 
-## Funktionen in der UI
+## UI features
 
-- User anlegen
-- Domain-Zuordnung setzen
-- Passwort fuer andere User resetten (Admin)
-- Eigenes Passwort aendern
+- Create users
+- Set domain assignments
+- Reset passwords for other users (admin)
+- Change your own password
 
-## Gute Praxis
+## Best practice
 
-- Passwoerter lang und einzigartig
-- Alte Benutzerkonten deaktivieren/loeschen
+- Use long unique passwords
+- Disable or remove old accounts

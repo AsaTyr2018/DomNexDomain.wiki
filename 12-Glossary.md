@@ -1,36 +1,36 @@
-# Glossar
+# Glossary
 
 ## Domain
 
-Hauptadresse wie `example.com`.
+Main address like `example.com`.
 
 ## Subdomain
 
-Unteradresse wie `app.example.com`.
+Child address like `app.example.com`.
 
 ## Upstream
 
-Interner Ziel-Dienst, zu dem DomNexDomain weiterleitet.
+Internal target service that DomNexDomain proxies to.
 
 ## HA (High Availability)
 
-Mehrere Zielserver fuer einen Dienst.
+Multiple target servers for one service.
 
-- `failover`: Ersatz bei Ausfall
-- `round_robin`: Lastverteilung
+- `failover`: backup server on failure
+- `round_robin`: load distribution
 
 ## ACME / Let's Encrypt
 
-Automatische Ausstellung von TLS-Zertifikaten.
+Automated TLS certificate issuance.
 
 ## GeoIP Policy
 
-Regel, die Zugriffe je nach erkannter Herkunftsregion (Laendercode) erlaubt oder sperrt.
+Rule that allows or blocks access based on country code derived from client IP.
 
 ## RBAC
 
-Rollenbasierte Zugriffskontrolle fuer Benutzer.
+Role-based access control for users.
 
 ## Scope
 
-Feingranulare API-Berechtigung fuer Tokens.
+Fine-grained API permission assigned to tokens.
