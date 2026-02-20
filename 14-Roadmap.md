@@ -116,6 +116,22 @@ In-app backup/export and restore/import with validation and safety checks.
 ### Outcome
 Safer disaster recovery for non-technical operators.
 
+## Priority 10: In-house 2FA (TOTP)
+
+### Why
+Password-only login is a single-factor risk for an internet-facing control plane.
+
+### Goal
+Add built-in TOTP 2FA without cloud dependency:
+- Google Authenticator compatible
+- Bitwarden and other TOTP apps compatible
+- QR-code onboarding + manual setup key
+- backup recovery codes
+- policy mode (optional / required for admins)
+
+### Outcome
+Stronger account security with minimal operator overhead and no external 2FA service lock-in.
+
 ## Notes
 - Priorities may change based on security incidents and operational feedback.
 - GeoIP/MMDB integration and MetricCenter are already in active use and are considered foundational.
