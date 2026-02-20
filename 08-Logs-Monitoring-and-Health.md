@@ -7,12 +7,26 @@ The logs page includes:
 - Failed login attempts
 - Configuration changes
 - Security-relevant actions
+- Edge proxy error events (`proxy.error.*`) with trace IDs
 
 Filters:
 
 - by actor
 - by action
 - free-text search
+- trace ID search (copy from Smart Error Page and paste into Logs search)
+
+## Smart Error Pages and Trace Correlation
+
+When DomNexDomain serves an edge-side error page (for example disabled host, maintenance, geo block, unknown host, or origin unreachable), it includes a trace ID.
+
+Operator workflow:
+
+1. Copy trace ID from the error page.
+2. Open `Logs` in the Web UI.
+3. Keep action/actor/source filters on `All`.
+4. Paste trace ID into the search field.
+5. Open matching `proxy.error.*` event and inspect source IP + metadata.
 
 ## Health in the UI
 

@@ -38,3 +38,12 @@ Check:
 
 - `systemctl status domnexdomain`
 - `journalctl -u domnexdomain -f`
+
+## F) How to investigate Smart Error Pages
+
+If a user reports a DomNexDomain edge error page:
+
+1. Copy the trace ID from the error page.
+2. Open Web UI -> `Logs`.
+3. Search for the trace ID with all filters on `All`.
+4. Check the matching `proxy.error.*` event metadata (source IP, path, failure context).
