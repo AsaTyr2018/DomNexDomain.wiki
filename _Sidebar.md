@@ -1,0 +1,16 @@
+## DomNexDomain Wiki
+
+- [Home](./Home)
+- [Schnellstart](./00-Schnellstart)
+- [Installation](./01-Installation-Bare-Metal)
+- [Erste Anmeldung](./02-Erste-Anmeldung-und-Setup)
+- [Domain-Assistent](./03-Domain-Assistent)
+- [Subdomain-Assistent](./04-Subdomain-Assistent)
+- [Subdomain-Einstellungen](./05-Subdomain-Einstellungen)
+- [Benutzer und Rollen](./06-Benutzer-und-Rollen)
+- [API-Tokens](./07-API-Tokens-und-Automation)
+- [Logs und Monitoring](./08-Logs-Monitoring-und-Health)
+- [Sicherheit](./09-Sicherheit-Best-Practices)
+- [Backup und Restore](./10-Backup-und-Restore)
+- [Fehlerbehebung](./11-Fehlerbehebung)
+- [Glossar](./12-Glossar)
