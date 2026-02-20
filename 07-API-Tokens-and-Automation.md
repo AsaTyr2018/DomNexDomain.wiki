@@ -9,10 +9,15 @@ Use API tokens for scripts, CI/CD, and external automation.
 In `API Management`:
 
 - Name
-- Role
+- Role (`admin`, `operator`, `read-only`)
 - Permissions (global/domain/system read/write)
 - Optional domain scope
 - Expiration (TTL)
+
+Note:
+
+- `operator` and `read-only` are currently token roles for automation.
+- Web UI user accounts currently use `admin` and `domain-admin`.
 
 ## Security
 

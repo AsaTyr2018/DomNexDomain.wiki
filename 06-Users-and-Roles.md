@@ -2,10 +2,16 @@
 
 ## Roles
 
+Current Web UI user roles:
+
 - `admin`: full access
 - `domain-admin`: only assigned domains/subdomains
-- `operator`: operational control without full admin rights
-- `read-only`: view only
+
+API token roles (for automation, not human user accounts):
+
+- `admin`
+- `operator`
+- `read-only`
 
 ## Team recommendations
 
