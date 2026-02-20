@@ -1,0 +1,121 @@
+# Product Roadmap
+
+This page tracks the current planned workstreams for DomNexDomain.
+
+## Priority 1: Smart Error Handling for HA/Origin Failures
+
+### Why
+Users currently may see generic browser errors when upstream/HA backends fail.
+
+### Goal
+Show a dedicated operator-grade error page (Cloudflare-style) with:
+- trace/ray ID
+- timestamp
+- hostname
+- error class
+- direction hint: internal (origin/proxy) vs external (public DNS/TLS/reachability)
+
+### Outcome
+Faster incident triage and better user-facing feedback during outages.
+
+## Priority 2: Rate Limit + Auto-Block
+
+### Why
+Bruteforce and request flooding still require mostly manual reaction.
+
+### Goal
+Per-host and global IP rate limiting with optional temporary auto-block.
+
+### Outcome
+Automatic mitigation of abusive traffic at L7 without external tooling.
+
+## Priority 3: Alerting
+
+### Why
+Critical events currently require manual checking.
+
+### Goal
+Notification channels (Webhook/Discord/Telegram/E-Mail) for:
+- HA backend down
+- certificate expiration/renewal failures
+- repeated failed logins/bruteforce signals
+- unusual unknown-country traffic spikes
+
+### Outcome
+Shorter mean-time-to-detect (MTTD).
+
+## Priority 4: Certificate Center
+
+### Why
+Certificate information is visible but not yet centralized.
+
+### Goal
+Dedicated cert page with lifecycle status, expiry windows, latest renew attempts, and actionable errors.
+
+### Outcome
+Single-pane TLS operations.
+
+## Priority 5: Traffic Drilldown
+
+### Why
+Current metrics are useful but root-cause analysis can be deeper.
+
+### Goal
+Per-subdomain traffic drilldown:
+- top paths
+- status-code distribution over time
+- source-IP/UA hotspots
+
+### Outcome
+Faster anomaly diagnosis and capacity planning.
+
+## Priority 6: Domain Health Timeline
+
+### Why
+Current health checks are mostly point-in-time.
+
+### Goal
+Timeline view for DNS/HTTP/HTTPS/TLS/Cert checks with historical trend.
+
+### Outcome
+Better visibility for intermittent failures.
+
+## Priority 7: Security Hardening Pass
+
+### Why
+Core security exists, but profile-based hardening is still pending.
+
+### Goal
+Hardened policy presets:
+- stricter session defaults
+- security header profiles
+- optional mTLS upstream mode
+
+### Outcome
+Consistent security baseline for production setups.
+
+## Priority 8: WAF-Light Rule Engine
+
+### Why
+No first-layer request rule engine exists yet.
+
+### Goal
+Lightweight pattern-based filtering for common exploit probes (SQLi/XSS/path traversal/bad-bot signatures).
+
+### Outcome
+Early request rejection before origin load.
+
+## Priority 9: Backup/Restore in Web UI
+
+### Why
+Backup and restore should be a guided operational workflow.
+
+### Goal
+In-app backup/export and restore/import with validation and safety checks.
+
+### Outcome
+Safer disaster recovery for non-technical operators.
+
+## Notes
+- Priorities may change based on security incidents and operational feedback.
+- GeoIP/MMDB integration and MetricCenter are already in active use and are considered foundational.
