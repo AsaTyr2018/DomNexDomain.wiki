@@ -2,7 +2,7 @@
 
 This page tracks the current planned workstreams for DomNexDomain.
 
-## Priority 1: Smart Error Handling for HA/Origin Failures
+## Priority 1: ~~Smart Error Handling for HA/Origin Failures~~ (Done)
 
 ### Why
 Users currently may see generic browser errors when upstream/HA backends fail.
@@ -16,7 +16,10 @@ Show a dedicated operator-grade error page (Cloudflare-style) with:
 - direction hint: internal (origin/proxy) vs external (public DNS/TLS/reachability)
 
 ### Outcome
-Faster incident triage and better user-facing feedback during outages.
+Done:
+- DomNexDomain Smart Error Pages are active.
+- Trace IDs are shown on error pages and correlated in Logs (`proxy.error.*`).
+- HA all-backends-down now has a dedicated error classification and operator context.
 
 ## Priority 2: Rate Limit + Auto-Block
 
