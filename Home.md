@@ -1,37 +1,36 @@
 # DomNexDomain User Guide
 
-Willkommen im DomNexDomain-Wiki.
+Welcome to the DomNexDomain wiki.
 
-Dieses Handbuch ist bewusst fuer Menschen ohne tiefes IT-Wissen geschrieben.
-Es erklaert Schritt fuer Schritt, wie du Domains, Subdomains, Sicherheit und Benutzerverwaltung sauber nutzt.
+This guide is intentionally written for non-technical users and operators who want clear, practical steps.
 
-## Empfohlener Start
+## Recommended Start
 
-1. [Schnellstart (10 Minuten)](./00-Schnellstart)
+1. [Quick Start (10 Minutes)](./00-Quick-Start)
 2. [Installation (Bare Metal)](./01-Installation-Bare-Metal)
-3. [Erste Anmeldung & Grundeinrichtung](./02-Erste-Anmeldung-und-Setup)
+3. [First Login & Initial Setup](./02-First-Login-and-Setup)
 
-## Themen
+## Topics
 
-- [Domain-Assistent](./03-Domain-Assistent)
-- [Subdomain-Assistent](./04-Subdomain-Assistent)
-- [Subdomain-Einstellungen (HA, Auth Page, GeoIP)](./05-Subdomain-Einstellungen)
-- [Benutzer und Rollen](./06-Benutzer-und-Rollen)
-- [API-Tokens und Automation](./07-API-Tokens-und-Automation)
-- [Logs, Monitoring und Health](./08-Logs-Monitoring-und-Health)
-- [Sicherheits-Best-Practices](./09-Sicherheit-Best-Practices)
-- [Backup und Restore](./10-Backup-und-Restore)
-- [Fehlerbehebung](./11-Fehlerbehebung)
-- [Glossar](./12-Glossar)
+- [Domain Wizard](./03-Domain-Wizard)
+- [Subdomain Wizard](./04-Subdomain-Wizard)
+- [Subdomain Settings (HA, Auth Page, GeoIP)](./05-Subdomain-Settings)
+- [Users and Roles](./06-Users-and-Roles)
+- [API Tokens and Automation](./07-API-Tokens-and-Automation)
+- [Logs, Monitoring, and Health](./08-Logs-Monitoring-and-Health)
+- [Security Best Practices](./09-Security-Best-Practices)
+- [Backup and Restore](./10-Backup-and-Restore)
+- [Troubleshooting](./11-Troubleshooting)
+- [Glossary](./12-Glossary)
 
-## Fuer wen ist DomNexDomain?
+## Who is DomNexDomain for?
 
-- Selbsthoster im Heimnetz
-- Kleine Teams mit mehreren Diensten
-- Nutzer, die nur einen Linux-Service statt vieler Einzeltools wollen
+- Home lab users
+- Small teams with multiple internal services
+- Operators who want one Linux service instead of a stack of separate tools
 
-## Wichtig
+## Important
 
-- Admin-Zugang nur fuer vertrauenswuerdige Netze freigeben.
-- Aendere Bootstrap-Passwoerter nach der ersten Anmeldung.
-- Nutze wenn moeglich `HTTPS` fuer externe Zugriffe.
+- Restrict admin access to trusted networks only.
+- Rotate bootstrap credentials after first login.
+- Use `HTTPS` for all external access whenever possible.

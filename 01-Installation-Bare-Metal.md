@@ -1,36 +1,36 @@
 # Installation (Bare Metal)
 
-## Zielumgebung
+## Target Environment
 
-- Linux (Debian/Ubuntu LTS empfohlen)
+- Linux (Debian/Ubuntu LTS recommended)
 - `systemd`
-- Keine Docker-Pflicht fuer v1
+- No Docker required for v1
 
-## Standard-Pfade
+## Default Paths
 
 - Binary: `/usr/bin/domnexdomain`
-- Konfiguration: `/etc/domnexdomain/`
-- Datenbank/State: `/var/lib/domnexdomain/`
+- Config: `/etc/domnexdomain/`
+- Database/state: `/var/lib/domnexdomain/`
 - Logs: `/var/log/domnexdomain/`
 
-## Grundablauf
+## Basic Flow
 
-1. Binary bereitstellen
-2. Verzeichnisse anlegen
-3. `.env` konfigurieren
-4. `systemd` Service starten
+1. Provide binary
+2. Create required directories
+3. Configure `.env`
+4. Start `systemd` service
 
-## Wichtige Variablen in der `.env`
+## Important `.env` variables
 
 - `DOMNEX_BOOTSTRAP_USER`
 - `DOMNEX_BOOTSTRAP_PASSWORD`
-- `DOMNEX_HTTP_ADDR` (typisch `:80`)
-- `DOMNEX_HTTPS_ADDR` (typisch `:443`)
-- `DOMNEX_ADMIN_BIND` (z. B. `0.0.0.0:8443`)
-- `DOMNEX_ADMIN_ALLOWED_CIDRS` (sehr wichtig fuer Sicherheit)
+- `DOMNEX_HTTP_ADDR` (typically `:80`)
+- `DOMNEX_HTTPS_ADDR` (typically `:443`)
+- `DOMNEX_ADMIN_BIND` (for example `0.0.0.0:8443`)
+- `DOMNEX_ADMIN_ALLOWED_CIDRS` (critical for security)
 
-## Nach der Installation pruefen
+## Verify installation
 
 - `systemctl status domnexdomain`
-- WebUI erreichbar
-- Login funktioniert
+- Web UI is reachable
+- Login works
