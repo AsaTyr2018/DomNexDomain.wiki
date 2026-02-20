@@ -36,3 +36,9 @@ Note:
 - Use Bearer auth header:
 
 `Authorization: Bearer <token>`
+
+## Full request examples
+
+For complete endpoint examples (copy/paste curl commands), see:
+
+- [API Usage Guide](./13-API-Usage-Guide)

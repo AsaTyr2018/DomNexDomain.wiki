@@ -1,0 +1,178 @@
+# API Usage Guide
+
+This page mirrors the practical API usage examples available in the Web UI (`API Docs` tab).
+
+## Authentication
+
+All mutating endpoints require authentication.
+There is no unauthenticated write API.
+
+```bash
+# Session (WebUI)
+GET  /api/v1/csrf
+POST /api/v1/login
+
+# Token (Automation)
+Authorization: Bearer dnx_xxx
+```
+
+## Token Permission Model
+
+```text
+global:read / global:write
+domains:read / domains:write
+hosts:read / hosts:write
+settings:read / settings:write
+users:read / users:write
+tokens:read / tokens:write
+audit:read
+reload:write
+dns:write / cert:write
+
+If no global scope is set:
+domainIds limit access to these domains/hosts.
+```
+
+## API Base
+
+```bash
+BASE=http://<domnex>:8443
+TOKEN=dnx_xxx
+
+curl -H "Authorization: Bearer $TOKEN" "$BASE/api/v1/me"
+```
+
+## Domain Actions
+
+```bash
+# List domains
+curl -H "Authorization: Bearer $TOKEN" "$BASE/api/v1/domains"
+
+# Domain preflight
+curl -X POST -H "Authorization: Bearer $TOKEN" -H "Content-Type: application/json" \
+  -d '{"name":"example.com","dnsMode":"cloudflare","provider":"cloudflare","zoneId":""}' \
+  "$BASE/api/v1/domains/preflight"
+
+# Create/Update domain
+curl -X POST -H "Authorization: Bearer $TOKEN" -H "Content-Type: application/json" \
+  -d '{"name":"example.com","dnsMode":"cloudflare","certMode":"letsencrypt","provider":"cloudflare","zoneId":""}' \
+  "$BASE/api/v1/domains"
+
+# Domain live check
+curl -H "Authorization: Bearer $TOKEN" "$BASE/api/v1/domains/24/live-check"
+
+# Delete domain
+curl -X DELETE -H "Authorization: Bearer $TOKEN" "$BASE/api/v1/domains/24"
+```
+
+## Subdomain / Host Actions
+
+```bash
+# List hosts
+curl -H "Authorization: Bearer $TOKEN" "$BASE/api/v1/hosts"
+
+# Host preflight
+curl -X POST -H "Authorization: Bearer $TOKEN" -H "Content-Type: application/json" \
+  -d '{"domain":"example.com","subdomain":"app","upstream":"https://127.0.0.1:3000","insecureTls":true,"haEnabled":false}' \
+  "$BASE/api/v1/hosts/preflight"
+
+# Create host
+curl -X POST -H "Authorization: Bearer $TOKEN" -H "Content-Type: application/json" \
+  -d '{"domain":"example.com","subdomain":"app","upstream":"https://127.0.0.1:3000","insecureTls":true,"haEnabled":false}' \
+  "$BASE/api/v1/hosts"
+
+# Create HA host
+curl -X POST -H "Authorization: Bearer $TOKEN" -H "Content-Type: application/json" \
+  -d '{
+    "domain":"example.com",
+    "subdomain":"app-ha",
+    "insecureTls":true,
+    "haEnabled":true,
+    "haMode":"failover",
+    "haBackends":[
+      {"name":"server1","url":"https://10.0.0.11:8443"},
+      {"name":"server2","url":"https://10.0.0.12:8443"}
+    ]
+  }' "$BASE/api/v1/hosts"
+
+# Update host routing
+curl -X PUT -H "Authorization: Bearer $TOKEN" -H "Content-Type: application/json" \
+  -d '{"upstream":"https://127.0.0.1:3001","insecureTls":false,"haEnabled":false}' \
+  "$BASE/api/v1/hosts/5"
+
+# Host diagnostics
+curl -H "Authorization: Bearer $TOKEN" "$BASE/api/v1/hosts/diagnostics"
+
+# Host retry
+curl -X POST -H "Authorization: Bearer $TOKEN" "$BASE/api/v1/hosts/5/retry"
+
+# Update host auth page settings
+curl -X PUT -H "Authorization: Bearer $TOKEN" -H "Content-Type: application/json" \
+  -d '{"enabled":true,"username":"musicuser","password":"StrongPass123"}' \
+  "$BASE/api/v1/hosts/5/auth"
+
+# Update host GeoIP policy
+curl -X PUT -H "Authorization: Bearer $TOKEN" -H "Content-Type: application/json" \
+  -d '{"mode":"allow","countries":["DE","AT","CH"]}' \
+  "$BASE/api/v1/hosts/5/geo"
+
+# Delete host
+curl -X DELETE -H "Authorization: Bearer $TOKEN" "$BASE/api/v1/hosts/5"
+```
+
+## Traffic & Statistics
+
+```bash
+# 24h overview across hosts
+curl -H "Authorization: Bearer $TOKEN" "$BASE/api/v1/traffic/overview?hours=24"
+
+# 24h traffic details for one host
+curl -H "Authorization: Bearer $TOKEN" "$BASE/api/v1/traffic/hosts/5?hours=24"
+```
+
+## System Actions
+
+```bash
+# Read settings
+curl -H "Authorization: Bearer $TOKEN" "$BASE/api/v1/settings"
+
+# Update settings
+curl -X POST -H "Authorization: Bearer $TOKEN" -H "Content-Type: application/json" \
+  -d '{"acmeEmail":"admin@example.com","acmeStaging":false,"publicIpv4":"203.0.113.10"}' \
+  "$BASE/api/v1/settings"
+
+# Service reload
+curl -X POST -H "Authorization: Bearer $TOKEN" "$BASE/api/v1/reload"
+
+# Audit logs
+curl -H "Authorization: Bearer $TOKEN" "$BASE/api/v1/audit"
+```
+
+## User & Token Management
+
+```bash
+# User list
+curl -H "Authorization: Bearer $TOKEN" "$BASE/api/v1/users"
+
+# Create user
+curl -X POST -H "Authorization: Bearer $TOKEN" -H "Content-Type: application/json" \
+  -d '{"username":"ops1","password":"SuperSecret123","role":"domain-admin","domainIds":[24]}' \
+  "$BASE/api/v1/users"
+
+# Token list
+curl -H "Authorization: Bearer $TOKEN" "$BASE/api/v1/tokens"
+
+# Create token (domain scoped)
+curl -X POST -H "Authorization: Bearer $TOKEN" -H "Content-Type: application/json" \
+  -d '{
+    "name":"ci-token",
+    "role":"operator",
+    "domainIds":[24],
+    "permissions":{"domainRead":true,"domainWrite":true,"globalRead":false,"globalWrite":false,"systemRead":false,"systemWrite":false},
+    "scopes":[],
+    "expiresIn":"720h"
+  }' "$BASE/api/v1/tokens"
+
+# Token revoke
+curl -X DELETE -H "Authorization: Bearer $TOKEN" "$BASE/api/v1/tokens/2"
+```

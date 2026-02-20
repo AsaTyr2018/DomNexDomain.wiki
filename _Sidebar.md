@@ -9,6 +9,7 @@
 - [Subdomain Settings](./05-Subdomain-Settings)
 - [Users and Roles](./06-Users-and-Roles)
 - [API Tokens](./07-API-Tokens-and-Automation)
+- [API Usage Guide](./13-API-Usage-Guide)
 - [Logs and Monitoring](./08-Logs-Monitoring-and-Health)
 - [Security](./09-Security-Best-Practices)
 - [Backup and Restore](./10-Backup-and-Restore)

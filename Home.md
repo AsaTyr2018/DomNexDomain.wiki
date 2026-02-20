@@ -17,6 +17,7 @@ This guide is intentionally written for non-technical users and operators who wa
 - [Subdomain Settings (HA, Auth Page, GeoIP)](./05-Subdomain-Settings)
 - [Users and Roles](./06-Users-and-Roles)
 - [API Tokens and Automation](./07-API-Tokens-and-Automation)
+- [API Usage Guide](./13-API-Usage-Guide)
 - [Logs, Monitoring, and Health](./08-Logs-Monitoring-and-Health)
 - [Security Best Practices](./09-Security-Best-Practices)
 - [Backup and Restore](./10-Backup-and-Restore)
