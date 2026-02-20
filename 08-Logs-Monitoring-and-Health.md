@@ -19,6 +19,8 @@ Filters:
 - Dashboard with status gauges
 - Domain/subdomain checks
 - HA alerts only when backends are actually offline
+- Traffic snapshot (24h): requests, unique visitors, traffic out, geo blocks
+- Per-subdomain traffic gauges in subdomain settings
 
 ## Prometheus
 
@@ -28,3 +30,17 @@ Filters:
   - failure counters
   - proxy request counters
   - geo block counters
+
+## Traffic and visit statistics (persistent)
+
+DomNexDomain stores traffic stats in SQLite using minute buckets.
+
+Tracked data includes:
+
+- requests
+- bytes in / bytes out
+- status classes (2xx, 3xx, 4xx, 5xx)
+- geo-blocked requests
+- unique visitors (IP-hash based)
+
+This allows historical stats in the UI even after service restarts.
