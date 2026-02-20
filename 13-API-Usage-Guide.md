@@ -116,6 +116,16 @@ curl -X PUT -H "Authorization: Bearer $TOKEN" -H "Content-Type: application/json
   -d '{"mode":"allow","countries":["DE","AT","CH"]}' \
   "$BASE/api/v1/hosts/5/geo"
 
+# Set host disabled/enabled
+curl -X POST -H "Authorization: Bearer $TOKEN" -H "Content-Type: application/json" \
+  -d '{"disabled":true}' \
+  "$BASE/api/v1/hosts/5/disable"
+
+# Set host maintenance on/off
+curl -X POST -H "Authorization: Bearer $TOKEN" -H "Content-Type: application/json" \
+  -d '{"enabled":true}' \
+  "$BASE/api/v1/hosts/5/maintenance"
+
 # Delete host
 curl -X DELETE -H "Authorization: Bearer $TOKEN" "$BASE/api/v1/hosts/5"
 ```

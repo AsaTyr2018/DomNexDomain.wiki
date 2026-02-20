@@ -14,7 +14,7 @@ This guide is intentionally written for non-technical users and operators who wa
 
 - [Domain Wizard](./03-Domain-Wizard)
 - [Subdomain Wizard](./04-Subdomain-Wizard)
-- [Subdomain Settings (HA, Auth Page, GeoIP)](./05-Subdomain-Settings)
+- [Subdomain Settings (HA, Auth Page, GeoIP, Maintenance/Disable)](./05-Subdomain-Settings)
 - [Users and Roles](./06-Users-and-Roles)
 - [API Tokens and Automation](./07-API-Tokens-and-Automation)
 - [API Usage Guide](./13-API-Usage-Guide)

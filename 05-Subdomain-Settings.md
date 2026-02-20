@@ -41,7 +41,20 @@ Badges show:
 - TLS
 - For HA: `Hosts Online x/x`
 
-## E) Traffic & Visits (24h)
+## E) Traffic Gating Modes
+
+In the subdomain command center, you can control runtime access behavior:
+
+- `Maintenance On/Off`
+  - External/public visitors see a maintenance page.
+  - LAN visitors still reach the real upstream.
+  - Hairpin/NAT-loopback calls are treated as local when the client appears as the server public IP.
+- `Disable/Enable`
+  - Fully blocks the host and returns a `Host Disabled` page for everyone.
+
+Use `Maintenance` for planned work and `Disable` for hard isolation.
+
+## F) Traffic & Visits (24h)
 
 In the subdomain detail view, directly below `Subdomain Summary`, you now get traffic gauges and counters:
 
@@ -59,3 +72,9 @@ Notes:
 
 - Data is persisted in SQLite and updates continuously.
 - Very new subdomains may need a short time (or some real traffic) before values appear.
+
+## G) Danger Zone
+
+- `Delete Subdomain` requires explicit confirmation:
+  - type `Remove` exactly
+  - only then deletion is executed

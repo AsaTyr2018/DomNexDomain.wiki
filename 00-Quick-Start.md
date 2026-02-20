@@ -38,4 +38,5 @@ Get one domain and one subdomain online quickly.
 ## Recommended next step
 
 - Enable `Auth Page` for sensitive services
+- Use `Maintenance` mode for planned changes without exposing half-broken services to the public
 - Create additional user accounts instead of using only `admin`
