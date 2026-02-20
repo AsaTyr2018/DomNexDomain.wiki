@@ -29,3 +29,12 @@ Use `DOMNEX_ADMIN_ALLOWED_CIDRS` strictly.
 
 - Monitor failed logins
 - Investigate unexpected configuration changes quickly
+
+## 7) Treat GeoIP DB as runtime data
+
+- MMDB files are local runtime assets, not source code.
+- Do not commit `.mmdb` files to git.
+- Keep the DB on the server at:
+  - `/var/lib/domnexdomain/geoip/IP2LOCATION-LITE-DB1.MMDB`
+- Official download source:
+  - `https://download.ip2location.com/lite/`

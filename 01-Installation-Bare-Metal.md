@@ -34,3 +34,23 @@
 - `systemctl status domnexdomain`
 - Web UI is reachable
 - Login works
+
+## GeoIP Database (Recommended)
+
+DomNexDomain can use a local MMDB file for country detection (better stability than remote API-only lookups).
+
+- Source: `https://download.ip2location.com/lite/`
+- Package: `IP2LOCATION-LITE-DB1.MMDB.ZIP`
+- Target directory: `/var/lib/domnexdomain/geoip/`
+- Expected file path: `/var/lib/domnexdomain/geoip/IP2LOCATION-LITE-DB1.MMDB`
+
+Example:
+
+```bash
+sudo mkdir -p /var/lib/domnexdomain/geoip
+cd /tmp
+curl -LO https://download.ip2location.com/lite/IP2LOCATION-LITE-DB1.MMDB.ZIP
+sudo unzip -o IP2LOCATION-LITE-DB1.MMDB.ZIP -d /var/lib/domnexdomain/geoip
+sudo chown -R domnexdomain:domnexdomain /var/lib/domnexdomain/geoip
+sudo systemctl restart domnexdomain
+```

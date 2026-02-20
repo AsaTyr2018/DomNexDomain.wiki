@@ -22,6 +22,21 @@ Filters:
 - Traffic snapshot (24h): requests, unique visitors, traffic out, geo blocks
 - Per-subdomain traffic gauges in subdomain settings
 
+## MetricCenter
+
+The `MetricCenter` menu provides request analytics focused on geography and distribution.
+
+Filters:
+
+- subdomain (`All Subdomains` or one host)
+- time window (`1h`, `6h`, `24h`, `7d`)
+
+Views:
+
+- Geo request map (country bubble map)
+- Country breakdown with request totals and status classes (`2xx`, `3xx`, `4xx`, `5xx`)
+- `ZZ Breakdown` for unknown-country traffic per subdomain
+
 ## Prometheus
 
 - Internal `/metrics` endpoint
