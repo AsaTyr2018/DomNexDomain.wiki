@@ -6,6 +6,7 @@ Important:
 - The bastion is a jump/forward gateway.
 - It does **not** provide an interactive shell on the bastion host.
 - Only `direct-tcpip` channels are supported by design.
+- SSH deny events are security-signaled into Threat Intel (for brute-force and repeated abuse handling).
 
 ## Prerequisites
 
@@ -111,12 +112,14 @@ Fix:
 
 Cause:
 - Wrong private key file, key mismatch, or key not assigned to the route.
+- Source IP currently in Threat Intel soft/hard block state.
 
 Fix:
 1. Confirm local key fingerprint.
 2. Confirm same fingerprint exists in DomNexDomain key list.
 3. Confirm key is linked to the correct bastion route.
 4. Force `IdentitiesOnly=yes`.
+5. Check `Threat Intel` / `LogCenter` for `ssh.bastion.auth.blocked` and related trace data.
 
 ### `WARNING: UNPROTECTED PRIVATE KEY FILE!` (Windows)
 

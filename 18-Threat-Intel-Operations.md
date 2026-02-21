@@ -8,6 +8,7 @@ This page explains how to operate DomNexDomain Threat Intel in production.
 - Two policy modes only
 - XP/Level/Tier classification
 - Consolidated offender/block views for high-volume traffic
+- Cross-protocol signal path (HTTP/HTTPS edge + SSH bastion auth/forward denies)
 
 ## Policy modes
 
@@ -41,6 +42,7 @@ Hard block behavior:
 - Requests are dropped at edge (connection close).
 - Audit trail remains available for investigation.
 - Hard blocks are operationally managed objects (visible in `Blocked` view) and can be reviewed/reversed by admins.
+- Hard-block state is reused by SSH bastion source checks (`:2222`) so abusive IPs are denied before auth processing.
 
 ## Operator tuning knobs (important)
 
@@ -52,6 +54,21 @@ Threat Intel behavior is intentionally tunable from Settings:
 - Soft block duration (`minutes`)
 
 This allows adapting policy to traffic reality without changing code.
+
+## SSH Bastion integration
+
+Threat Intel is also fed by SSH bastion security events:
+
+- `ssh.bastion.auth.denied`
+- `ssh.bastion.forward.denied`
+
+Behavior:
+
+- Repeated SSH denies increase XP/Level for the source IP.
+- Soft-block duration from Settings is applied to SSH source checks as well.
+- Hard-blocked source IPs are denied on both HTTP/HTTPS edge and SSH bastion.
+
+This gives one shared abuse state across web and SSH entry points.
 
 ## UI workflow
 
