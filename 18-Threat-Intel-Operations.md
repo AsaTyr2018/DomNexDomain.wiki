@@ -62,6 +62,7 @@ Current baseline decay is intentionally conservative:
 - XP decay starts after idle periods and is applied in 30-minute steps.
 - Level decay is slow (72-hour step-down cadence).
 - Full automatic state cleanup requires sustained inactivity (>= 72h), zero XP/level, and no active block.
+- While a source is actively soft-blocked or hard-blocked, decay is paused for that source.
 
 This keeps repeat offenders visible longer and reduces premature rehabilitation.
 
