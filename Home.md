@@ -19,6 +19,7 @@ This guide is intentionally written for non-technical users and operators who wa
 - [UI Style Profiles and Branding](./17-UI-Style-Profiles-and-Branding)
 - [Users and Roles](./06-Users-and-Roles)
 - [API Tokens and Automation](./07-API-Tokens-and-Automation)
+- [Threat Intel Operations](./18-Threat-Intel-Operations)
 - [API Usage Guide](./13-API-Usage-Guide)
 - [Product Roadmap](./14-Roadmap)
 - [Logs, Monitoring, and Health](./08-Logs-Monitoring-and-Health)
@@ -43,6 +44,11 @@ This guide is intentionally written for non-technical users and operators who wa
 - Built-in edge WAF baseline:
   - automatic temporary block on unknown-host flood patterns
   - 15-minute TTL (no permanent auto-block)
+- Threat Intel management upgrades:
+  - two policy modes: `Monitor only` and `Auto mode`
+  - allowlist-first behavior across both modes
+  - XP/Level/Tier model with offender and blocked views
+  - hard-block requests are edge-dropped (`proxy.block.hard_drop`) instead of rendered as normal error pages
 - Smart error pages:
   - branded DomNexDomain pages for routing/policy/origin failures
   - embedded trace IDs for direct log correlation

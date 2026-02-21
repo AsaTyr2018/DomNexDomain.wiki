@@ -41,6 +41,11 @@ Typical event classes:
 - proxy/edge events (`proxy.error.*`)
 - control plane changes (`domain.*`, `host.*`, `settings.*`, `token.*`, `user.*`, `service.reload`)
 
+Threat Intel related classes:
+
+- threat intelligence detection/actions (`threatintel.*`)
+- hard-drop enforcement events (`proxy.block.hard_drop`)
+
 ## Smart Error Pages and Trace Correlation
 
 When DomNexDomain serves an edge-side error page (for example disabled host, maintenance, geo block, unknown host, or origin unreachable), it includes a trace ID.
@@ -72,6 +77,31 @@ Operational workflow:
 2. Filter action by `proxy.waf.*`.
 3. Check source IP and frequency.
 4. Escalate to manual block only if repeated after TTL expiry.
+
+## Threat Intel visibility (MetricCenter + Threat Intel view)
+
+Threat Intel is managed in the dedicated `Threat Intel` UI section.
+
+Operational widgets:
+
+- policy mode (`Monitor only` / `Auto mode`)
+- feed sync health
+- allowlist overrides
+- blocked entries modal
+
+Data views:
+
+- `Events`: repeated IP detections with decision badges
+- `Offenders`: burst offender consolidation by IP with XP/Level/Tier
+- `Targets`: host/path fan-out per source IP
+
+Decision labels are intentionally compact in the UI:
+
+- `Monitor`
+- `Soft set`
+- `Soft active`
+- `Hard set`
+- `Hard active`
 
 ## Health in the UI
 

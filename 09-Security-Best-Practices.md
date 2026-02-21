@@ -53,7 +53,30 @@ DomNexDomain includes a built-in WAF baseline for unknown-host flood mitigation.
 
 This model reduces noise and risk while avoiding accidental long-term lockouts.
 
-## 9) Use Smart Error trace IDs in incident response
+## 9) Threat Intel policy model (allowlist-first)
+
+Threat Intel has two explicit operation modes:
+
+- `Monitor only`: collect and classify behavior (`XP/Level/Tier`) without automatic blocking.
+- `Auto mode`: applies temporary soft blocks and escalates hard-risk sources to hard block.
+
+Policy precedence:
+
+1. allowlist override (always first)
+2. policy mode behavior
+3. enforcement/audit output
+
+## 10) Hard-block behavior is edge-drop
+
+Hard-blocked source IPs are dropped at app edge level.
+
+- no rendered user-facing error body
+- connection is closed quickly
+- event remains auditable as `proxy.block.hard_drop`
+
+This reduces scanner feedback and response surface while keeping operator traceability.
+
+## 11) Use Smart Error trace IDs in incident response
 
 Smart edge error pages expose a trace ID directly to the requester.
 

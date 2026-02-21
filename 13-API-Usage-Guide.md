@@ -140,6 +140,42 @@ curl -H "Authorization: Bearer $TOKEN" "$BASE/api/v1/traffic/overview?hours=24"
 curl -H "Authorization: Bearer $TOKEN" "$BASE/api/v1/traffic/hosts/5?hours=24"
 ```
 
+## Threat Intel
+
+```bash
+# Read threat intel config
+curl -H "Authorization: Bearer $TOKEN" "$BASE/api/v1/threat-intel/config"
+
+# Update threat intel config (2-mode model)
+curl -X POST -H "Authorization: Bearer $TOKEN" -H "Content-Type: application/json" \
+  -d '{"enabled":true,"mode":"auto_mode","syncHours":24}' \
+  "$BASE/api/v1/threat-intel/config"
+
+# List feeds
+curl -H "Authorization: Bearer $TOKEN" "$BASE/api/v1/threat-intel/feeds"
+
+# Add/update feed
+curl -X POST -H "Authorization: Bearer $TOKEN" -H "Content-Type: application/json" \
+  -d '{"name":"blocklist.de all","url":"https://lists.blocklist.de/lists/all.txt","enabled":true}' \
+  "$BASE/api/v1/threat-intel/feeds"
+
+# Manual sync
+curl -X POST -H "Authorization: Bearer $TOKEN" "$BASE/api/v1/threat-intel/sync"
+
+# Threat intel views
+curl -H "Authorization: Bearer $TOKEN" "$BASE/api/v1/threat-intel/matches?hours=24&decision=all&q=&page=1&pageSize=100"
+curl -H "Authorization: Bearer $TOKEN" "$BASE/api/v1/threat-intel/offenders?hours=24&page=1&pageSize=100"
+curl -H "Authorization: Bearer $TOKEN" "$BASE/api/v1/threat-intel/targets?ip=198.51.100.10&hours=24"
+curl -H "Authorization: Bearer $TOKEN" "$BASE/api/v1/threat-intel/blocked?hours=24&q=&page=1&pageSize=100"
+
+# Allowlist overrides
+curl -H "Authorization: Bearer $TOKEN" "$BASE/api/v1/threat-intel/allowlist"
+curl -X POST -H "Authorization: Bearer $TOKEN" -H "Content-Type: application/json" \
+  -d '{"ip":"198.51.100.10","reason":"trusted scanner"}' \
+  "$BASE/api/v1/threat-intel/allowlist"
+curl -X DELETE -H "Authorization: Bearer $TOKEN" "$BASE/api/v1/threat-intel/allowlist/198.51.100.10"
+```
+
 ## System Actions
 
 ```bash

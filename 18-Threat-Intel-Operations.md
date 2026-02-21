@@ -1,0 +1,73 @@
+# Threat Intel Operations
+
+This page explains how to operate DomNexDomain Threat Intel in production.
+
+## Core model
+
+- Allowlist-first
+- Two policy modes only
+- XP/Level/Tier classification
+- Consolidated offender/block views for high-volume traffic
+
+## Policy modes
+
+### 1) Monitor only
+
+- Detects and records threat signals.
+- Updates XP/Level/Tier state.
+- Does not auto-block.
+- Best for baselining and tuning.
+
+### 2) Auto mode
+
+- Detects and records threat signals.
+- Applies temporary soft blocks at soft-risk levels.
+- Escalates high-risk level to hard block.
+- Hard-blocked sources are edge-dropped (`proxy.block.hard_drop`).
+
+## Enforcement behavior
+
+Soft block behavior:
+
+- Temporary block window is applied by policy state.
+- Decision transitions in UI:
+  - `Soft set`
+  - `Soft active`
+
+Hard block behavior:
+
+- Source is placed in hard-block path.
+- Requests are dropped at edge (connection close).
+- Audit trail remains available for investigation.
+
+## UI workflow
+
+1. Open `Threat Intel`.
+2. Verify policy mode and sync interval.
+3. Review `Events` for repeated activity.
+4. Review `Offenders` for burst behavior.
+5. Open `Blocked` modal for consolidated blocked state.
+6. Use `Allow` overrides only for verified false positives.
+
+## Decision badges
+
+Compact UI labels:
+
+- `Monitor`
+- `Soft set`
+- `Soft active`
+- `Hard set`
+- `Hard active`
+
+## Recommended operating pattern
+
+1. Start in `Monitor only` for baseline collection.
+2. Build allowlist entries for known trusted scanners/agents.
+3. Switch to `Auto mode`.
+4. Review blocked/offender trends daily.
+5. Keep manual hard blocks for confirmed abuse only.
+
+## Troubleshooting notes
+
+- If an old offender reached hard level during monitor phase, switch/save `Auto mode` and refresh Threat Intel to reconcile hard-block materialization.
+- For LAN/hairpin tests, some detections may be intentionally bypassed as internal traffic.
