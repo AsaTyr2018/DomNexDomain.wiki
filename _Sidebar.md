@@ -12,6 +12,7 @@
 - [Users and Roles](./06-Users-and-Roles)
 - [API Tokens](./07-API-Tokens-and-Automation)
 - [Threat Intel](./18-Threat-Intel-Operations)
+- [Logservers and External SIEM](./19-Logservers-and-External-SIEM)
 - [API Usage Guide](./13-API-Usage-Guide)
 - [Product Roadmap](./14-Roadmap)
 - [Logs and Monitoring](./08-Logs-Monitoring-and-Health)

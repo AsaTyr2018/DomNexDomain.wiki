@@ -20,6 +20,7 @@ This guide is intentionally written for non-technical users and operators who wa
 - [Users and Roles](./06-Users-and-Roles)
 - [API Tokens and Automation](./07-API-Tokens-and-Automation)
 - [Threat Intel Operations](./18-Threat-Intel-Operations)
+- [Logservers and External SIEM](./19-Logservers-and-External-SIEM)
 - [API Usage Guide](./13-API-Usage-Guide)
 - [Product Roadmap](./14-Roadmap)
 - [Logs, Monitoring, and Health](./08-Logs-Monitoring-and-Health)

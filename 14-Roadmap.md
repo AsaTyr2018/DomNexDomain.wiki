@@ -6,7 +6,6 @@ Compact overview of active and completed workstreams.
 
 | Priority | Workstream | Scope |
 |---|---|---|
-| P1 | External Log Streaming / SIEM | Syslog/HTTP export, Elastic/Loki/Splunk payload mode, retry/backoff, redaction |
 | P2 | External Identity Providers (LDAP / OIDC / OAuth2) | Optional external auth, role/group mapping (`admin`/`domain-admin`/`read-only`), domain-scope mapping, local break-glass fallback |
 | P3 | In-house 2FA (TOTP) | QR onboarding, recovery codes, admin-enforced policy |
 | P4 | Alerting Channels | Webhook/Discord/E-Mail for HA, cert, auth, threat spikes |
@@ -18,6 +17,7 @@ Compact overview of active and completed workstreams.
 | P10 | Backup/Restore in Web UI | Guided export/import with validation and safety checks |
 | P11 | CGNAT / IPv6 Access Strategy | Clear operating modes for direct edge, relay guidance, IPv6-first visibility |
 | P12 | TCP Direct Routing | Managed non-HTTP TCP listeners with policy/audit parity |
+| P13 | External Log Streaming / SIEM (Phase 2) | Collector-specific profiles (Elastic/Loki/Splunk), redaction policy packs, resilient retry/backoff queues |
 
 ## Done
 
@@ -30,3 +30,4 @@ Compact overview of active and completed workstreams.
 | UI Style System + Branding | Monolith/CyberMonolith/Custom profiles, consistent logo usage |
 | SSH Bastion Baseline | Dedicated listener path, key-route model, audit visibility |
 | Read-Only Role | Full observer mode, write/delete protections |
+| External Log Streaming / SIEM (Phase 1) | Settings-based multi-target forwarding: Syslog (UDP/TCP), HTTP JSON, TCP JSON with per-target minimum level filtering |
