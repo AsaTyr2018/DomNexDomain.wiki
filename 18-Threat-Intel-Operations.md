@@ -55,6 +55,16 @@ Threat Intel behavior is intentionally tunable from Settings:
 
 This allows adapting policy to traffic reality without changing code.
 
+## Rehabilitation / Decay behavior
+
+Current baseline decay is intentionally conservative:
+
+- XP decay starts after idle periods and is applied in 30-minute steps.
+- Level decay is slow (72-hour step-down cadence).
+- Full automatic state cleanup requires sustained inactivity (>= 72h), zero XP/level, and no active block.
+
+This keeps repeat offenders visible longer and reduces premature rehabilitation.
+
 ## SSH Bastion integration
 
 Threat Intel is also fed by SSH bastion security events:
