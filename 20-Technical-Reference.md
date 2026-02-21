@@ -25,6 +25,26 @@ High-level request path:
 5. Proxy forwarding and response accounting
 6. Audit + metrics emission
 
+Connection handling flow:
+
+```mermaid
+flowchart LR
+  C[Client] --> E[DomNex Edge :80/:443]
+  E --> R{Known Host?}
+  R -- No --> U[Unknown-host handling<br/>smart error + audit]
+  R -- Yes --> G{Security Gates}
+  G -->|blocked/threat/geo/state/auth fail| X[Policy/Error response<br/>+ trace ID + audit]
+  G -->|pass| H{Routing Mode}
+  H -->|single| S[Single upstream]
+  H -->|HA failover/round_robin| B[Backend selector]
+  S --> O[Origin service]
+  B --> O
+  O --> E
+  E --> C
+  E --> M[(Metrics)]
+  E --> A[(Audit / LogCenter / external log targets)]
+```
+
 ## 2) Security and Threat Posture
 
 Current design assumptions:
@@ -93,16 +113,6 @@ Observed edge behavior is currently mitigated by layered controls:
 
 Operationally, this is designed to reduce noise impact while preserving forensic visibility.
 
-## 7) Related Internal Notes
+## 7) Source and Scope
 
-This page is aligned with internal engineering notes under:
-
-- `docs/intern/architecture-diagram.md`
-- `docs/intern/threat-model.md`
-- `docs/intern/hardening-matrix.md`
-- `docs/intern/privilege-separation.md`
-- `docs/intern/compliance-statement.md`
-- `docs/intern/ha-concept.md`
-- `docs/intern/dos-analysis.md`
-
-Internal files are maintained as engineering artifacts; this wiki page is the public-facing technical reference.
+This page is the public-facing technical summary and is maintained to reflect the current released implementation state.
