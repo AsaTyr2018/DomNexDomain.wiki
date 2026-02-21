@@ -16,6 +16,7 @@ This guide is intentionally written for non-technical users and operators who wa
 - [Subdomain Wizard](./04-Subdomain-Wizard)
 - [SSH Bastion Client Guide](./16-SSH-Bastion-Client-Guide)
 - [Subdomain Settings (HA, Auth Page, GeoIP, Maintenance/Disable)](./05-Subdomain-Settings)
+- [UI Style Profiles and Branding](./17-UI-Style-Profiles-and-Branding)
 - [Users and Roles](./06-Users-and-Roles)
 - [API Tokens and Automation](./07-API-Tokens-and-Automation)
 - [API Usage Guide](./13-API-Usage-Guide)
@@ -32,6 +33,22 @@ This guide is intentionally written for non-technical users and operators who wa
 - Home lab users
 - Small teams with multiple internal services
 - Operators who want one Linux service instead of a stack of separate tools
+
+## What Changed Recently
+
+- `Audit Stream` has evolved into `LogCenter`:
+  - full-width tabular log view
+  - dynamic filters for high-volume investigations
+  - trace-ID and source-IP oriented troubleshooting flow
+- Built-in edge WAF baseline:
+  - automatic temporary block on unknown-host flood patterns
+  - 15-minute TTL (no permanent auto-block)
+- Smart error pages:
+  - branded DomNexDomain pages for routing/policy/origin failures
+  - embedded trace IDs for direct log correlation
+- Style system and branding:
+  - `Monolith`, `CyberMonolith`, and `Custom` themes
+  - logo integrated across navigation, login, and error pages
 
 ## Important
 

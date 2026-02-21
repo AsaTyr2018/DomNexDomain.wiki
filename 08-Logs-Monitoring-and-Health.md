@@ -1,20 +1,45 @@
 # Logs, Monitoring, and Health
 
-## Logs in the UI
+## LogCenter (formerly Audit Stream)
 
-The logs page includes:
+`LogCenter` is the dedicated investigation workspace for audit/security events.
 
-- Failed login attempts
-- Configuration changes
-- Security-relevant actions
-- Edge proxy error events (`proxy.error.*`) with trace IDs
+Design goals:
 
-Filters:
+- Full-width tabular visibility for high event volume
+- Fast triage with operational filters
+- Direct correlation from edge error page trace IDs to audit events
 
-- by actor
-- by action
-- free-text search
-- trace ID search (copy from Smart Error Page and paste into Logs search)
+Table columns:
+
+- timestamp
+- severity level
+- namespace
+- action
+- actor
+- target
+- source IP
+- trace ID
+- metadata
+
+Dynamic filters:
+
+- time window (`15m`, `1h`, `6h`, `24h`, `7d`, `all`)
+- level (`critical`, `warn`, `info`)
+- namespace
+- action
+- actor
+- source IP
+- source scope (`internal`/`external`)
+- target contains
+- free text (including trace/meta/path)
+
+Typical event classes:
+
+- auth events (`auth.login.*`, `auth.logout`, password reset events)
+- security events (`proxy.waf.*`, IP block actions)
+- proxy/edge events (`proxy.error.*`)
+- control plane changes (`domain.*`, `host.*`, `settings.*`, `token.*`, `user.*`, `service.reload`)
 
 ## Smart Error Pages and Trace Correlation
 
@@ -25,8 +50,28 @@ Operator workflow:
 1. Copy trace ID from the error page.
 2. Open `Logs` in the Web UI.
 3. Keep action/actor/source filters on `All`.
-4. Paste trace ID into the search field.
+4. Paste trace ID into the LogCenter search field.
 5. Open matching `proxy.error.*` event and inspect source IP + metadata.
+
+## WAF visibility in LogCenter
+
+The edge WAF baseline writes explicit audit actions:
+
+- `proxy.waf.temp_block.set`
+- `proxy.waf.temp_block.hit`
+
+Behavior summary:
+
+- trigger: repeated unknown-host flood pattern from one source IP
+- mitigation: temporary block for 15 minutes
+- no permanent auto-block
+
+Operational workflow:
+
+1. Filter by namespace `proxy`.
+2. Filter action by `proxy.waf.*`.
+3. Check source IP and frequency.
+4. Escalate to manual block only if repeated after TTL expiry.
 
 ## Health in the UI
 
@@ -35,6 +80,7 @@ Operator workflow:
 - HA alerts only when backends are actually offline
 - Traffic snapshot (24h): requests, unique visitors, traffic out, geo blocks
 - Per-subdomain traffic gauges in subdomain settings
+- Security widgets and operational controls consolidated in `MetricCenter` (LogCenter remains focused on logs/investigation)
 
 ## MetricCenter
 

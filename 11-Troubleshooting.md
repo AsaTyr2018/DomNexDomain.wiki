@@ -8,6 +8,16 @@ Possible reasons:
 - DNS points to wrong address
 - Browser has stale cookies
 
+## A.1) UI still shows old layout after update
+
+If you recently upgraded and still see old pages (for example old Audit Stream card view):
+
+1. Force reload (`Ctrl + F5`).
+2. Retry in private/incognito window.
+3. Verify the running binary includes latest embedded UI assets.
+
+DomNexDomain serves embedded frontend assets from the Go binary, so stale browser cache is the most common reason for mismatch.
+
 ## B) Domain preflight is red
 
 Check:
@@ -27,6 +37,19 @@ Check:
 
 - verify token scopes
 - verify per-domain zone ID
+- for wildcard DNS-01, wait for the built-in 5-minute propagation window to complete
+
+## D.1) Wildcard issuance feels "slow"
+
+This is expected with Cloudflare DNS-01.
+
+DomNexDomain intentionally performs:
+
+1. TXT upsert (`_acme-challenge`) via API
+2. Fixed 5-minute settle wait
+3. Let's Encrypt validation and issuance
+
+Use `journalctl -u domnexdomain -f` to watch progress in real time.
 
 ## E) HA reports backend offline
 
@@ -47,6 +70,16 @@ If a user reports a DomNexDomain edge error page:
 2. Open Web UI -> `Logs`.
 3. Search for the trace ID with all filters on `All`.
 4. Check the matching `proxy.error.*` event metadata (source IP, path, failure context).
+
+## H) Why does `All actions` mostly show proxy/WAF entries?
+
+This usually means recent traffic volume is dominated by edge scanner noise.
+
+Checks:
+
+- Increase LogCenter time window (`24h`, `7d`, or `all`) to include broader history.
+- Filter namespace to non-proxy domains (`auth`, `host`, `domain`, `settings`, `user`, `token`, `service`) to inspect control-plane actions.
+- Verify audit API limit is not set too low in the running version.
 
 ## G) SSH Bastion login fails
 

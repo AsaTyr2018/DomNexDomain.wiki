@@ -29,6 +29,7 @@ Use `DOMNEX_ADMIN_ALLOWED_CIDRS` strictly.
 
 - Monitor failed logins
 - Investigate unexpected configuration changes quickly
+- Monitor `proxy.waf.*` events for recurring scanner/flood sources
 
 ## 7) Treat GeoIP DB as runtime data
 
@@ -38,3 +39,27 @@ Use `DOMNEX_ADMIN_ALLOWED_CIDRS` strictly.
   - `/var/lib/domnexdomain/geoip/IP2LOCATION-LITE-DB1.MMDB`
 - Official download source:
   - `https://download.ip2location.com/lite/`
+
+## 8) Understand temporary edge auto-blocking
+
+DomNexDomain includes a built-in WAF baseline for unknown-host flood mitigation.
+
+- Blocks are temporary (15 minutes), not permanent.
+- Temporary block events are auditable in LogCenter:
+  - `proxy.waf.temp_block.set`
+  - `proxy.waf.temp_block.hit`
+- Do not overreact to a single temporary block event.
+- Escalate only if the same source keeps reappearing after TTL expiration.
+
+This model reduces noise and risk while avoiding accidental long-term lockouts.
+
+## 9) Use Smart Error trace IDs in incident response
+
+Smart edge error pages expose a trace ID directly to the requester.
+
+Use it as your primary correlation key:
+
+1. Copy trace ID from error page.
+2. Open LogCenter.
+3. Search trace ID with broad filters (`All`) first.
+4. Narrow by namespace/action/source for root cause.

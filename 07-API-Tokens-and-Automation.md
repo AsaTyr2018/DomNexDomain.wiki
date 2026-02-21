@@ -16,8 +16,9 @@ In `API Management`:
 
 Note:
 
-- `operator` and `read-only` are currently token roles for automation.
-- Web UI user accounts currently use `admin` and `domain-admin`.
+- `operator` is a token role for automation.
+- `read-only` can be used for both tokens and Web UI observer users.
+- Web UI user roles are `admin`, `domain-admin`, `read-only`.
 
 ## Security
 

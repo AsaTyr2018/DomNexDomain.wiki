@@ -21,7 +21,7 @@ Done:
 - Trace IDs are shown on error pages and correlated in Logs (`proxy.error.*`).
 - HA all-backends-down now has a dedicated error classification and operator context.
 
-## Priority 2: Rate Limit + Auto-Block
+## Priority 2: ~~Rate Limit + Auto-Block~~ (Baseline Done)
 
 ### Why
 Bruteforce and request flooding still require mostly manual reaction.
@@ -30,7 +30,16 @@ Bruteforce and request flooding still require mostly manual reaction.
 Per-host and global IP rate limiting with optional temporary auto-block.
 
 ### Outcome
-Automatic mitigation of abusive traffic at L7 without external tooling.
+Baseline delivered:
+- built-in edge WAF flood detection for unknown-host abuse
+- temporary auto-block with TTL (15 minutes)
+- no permanent auto-ban by default
+- explicit audit events for block set/hit (`proxy.waf.temp_block.*`)
+
+Future expansion still planned:
+- broader rule coverage
+- configurable thresholds per host/domain
+- richer signatures beyond unknown-host flood behavior
 
 ## Priority 3: Alerting
 
@@ -97,10 +106,10 @@ Hardened policy presets:
 ### Outcome
 Consistent security baseline for production setups.
 
-## Priority 8: WAF-Light Rule Engine
+## Priority 8: WAF-Light Rule Engine (Advanced Expansion)
 
 ### Why
-No first-layer request rule engine exists yet.
+Baseline WAF exists, but advanced signature/rule coverage is still limited.
 
 ### Goal
 Lightweight pattern-based filtering for common exploit probes (SQLi/XSS/path traversal/bad-bot signatures).
