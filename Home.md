@@ -23,6 +23,7 @@ This guide is intentionally written for non-technical users and operators who wa
 - [Logservers and External SIEM](./19-Logservers-and-External-SIEM)
 - [API Usage Guide](./13-API-Usage-Guide)
 - [Product Roadmap](./14-Roadmap)
+- [Technical Reference](./20-Technical-Reference)
 - [Logs, Monitoring, and Health](./08-Logs-Monitoring-and-Health)
 - [Security Best Practices](./09-Security-Best-Practices)
 - [Backup and Restore](./10-Backup-and-Restore)
