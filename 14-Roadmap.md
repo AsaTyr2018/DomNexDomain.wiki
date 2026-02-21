@@ -1,149 +1,211 @@
 # Product Roadmap
 
-This page tracks the current planned workstreams for DomNexDomain.
+This page tracks current and completed workstreams for DomNexDomain.
 
-## Priority 1: ~~Smart Error Handling for HA/Origin Failures~~ (Done)
+## Planned
+
+## 1) External Log Streaming / SIEM Integration
 
 ### Why
-Users currently may see generic browser errors when upstream/HA backends fail.
+Security operations require centralized event pipelines beyond the local UI.
 
 ### Goal
-Show a dedicated operator-grade error page (Cloudflare-style) with:
-- trace/ray ID
-- timestamp
-- hostname
-- error class
-- direction hint: internal (origin/proxy) vs external (public DNS/TLS/reachability)
+Export/security event delivery to external systems:
+- Syslog (RFC5424, optional TLS)
+- HTTP event sink
+- Elastic/Loki/Splunk-friendly payload modes
+- retry/backoff, batching, delivery visibility
+- event scope controls + redaction policies
 
 ### Outcome
-Done:
-- DomNexDomain Smart Error Pages are active.
-- Trace IDs are shown on error pages and correlated in Logs (`proxy.error.*`).
-- HA all-backends-down now has a dedicated error classification and operator context.
+DomNexDomain can feed enterprise SOC/SIEM workflows directly.
 
-## Priority 2: ~~Rate Limit + Auto-Block~~ (Baseline Done)
+## 2) In-house 2FA (TOTP)
 
 ### Why
-Bruteforce and request flooding still require mostly manual reaction.
+Password-only login remains a single-factor risk.
 
 ### Goal
-Per-host and global IP rate limiting with optional temporary auto-block.
+Built-in TOTP (no cloud dependency):
+- authenticator app compatible
+- QR onboarding + manual secret
+- recovery codes
+- admin-required policy option
 
 ### Outcome
-Baseline delivered:
-- built-in edge WAF flood detection for unknown-host abuse
-- temporary auto-block with TTL (15 minutes)
-- no permanent auto-ban by default
-- explicit audit events for block set/hit (`proxy.waf.temp_block.*`)
+Stronger control-plane account security.
 
-Future expansion still planned:
-- broader rule coverage
-- configurable thresholds per host/domain
-- richer signatures beyond unknown-host flood behavior
-
-## Priority 3: Alerting
+## 3) Alerting and Notification Channels
 
 ### Why
-Critical events currently require manual checking.
+Critical conditions still depend on manual checking.
 
 ### Goal
-Notification channels (Webhook/Discord/Telegram/E-Mail) for:
+Notification routing for major events:
 - HA backend down
-- certificate expiration/renewal failures
-- repeated failed logins/bruteforce signals
-- unusual unknown-country traffic spikes
+- cert expiry/renewal failures
+- repeated failed logins/bruteforce patterns
+- threat-intel/WAF spikes
 
 ### Outcome
-Shorter mean-time-to-detect (MTTD).
+Lower mean-time-to-detect and faster response.
 
-## Priority 4: Certificate Center
+## 4) Certificate Center
 
 ### Why
-Certificate information is visible but not yet centralized.
+Certificate visibility exists but is spread across views.
 
 ### Goal
-Dedicated cert page with lifecycle status, expiry windows, latest renew attempts, and actionable errors.
+Dedicated certificate lifecycle page:
+- expiry windows
+- renewal history and failures
+- per-domain/subdomain status matrix
 
 ### Outcome
 Single-pane TLS operations.
 
-## Priority 5: Traffic Drilldown
+## 5) Deep Traffic Drilldown
 
 ### Why
-Current metrics are useful but root-cause analysis can be deeper.
+Current metrics are solid but root-cause analysis can go deeper.
 
 ### Goal
-Per-subdomain traffic drilldown:
+Per-subdomain analytics expansion:
 - top paths
-- status-code distribution over time
-- source-IP/UA hotspots
+- status over time
+- source IP/UA hotspots
+- optional referrer insights (for controlled public services)
 
 ### Outcome
 Faster anomaly diagnosis and capacity planning.
 
-## Priority 6: Domain Health Timeline
+## 6) Domain Health Timeline
 
 ### Why
-Current health checks are mostly point-in-time.
+Health checks are mostly point-in-time.
 
 ### Goal
-Timeline view for DNS/HTTP/HTTPS/TLS/Cert checks with historical trend.
+Historical timeline for DNS/HTTP/HTTPS/TLS/certificate checks.
 
 ### Outcome
 Better visibility for intermittent failures.
 
-## Priority 7: Security Hardening Pass
+## 7) Security Hardening Profiles
 
 ### Why
-Core security exists, but profile-based hardening is still pending.
+Core controls exist, but profile-based hardening is still partial.
 
 ### Goal
 Hardened policy presets:
 - stricter session defaults
-- security header profiles
-- optional mTLS upstream mode
+- optional admin/API mTLS mode
+- stronger default security headers
 
 ### Outcome
-Consistent security baseline for production setups.
+Consistent production-grade hardening baseline.
 
-## Priority 8: WAF-Light Rule Engine (Advanced Expansion)
+## 8) Advanced WAF / Threat-Intel Expansion
 
 ### Why
-Baseline WAF exists, but advanced signature/rule coverage is still limited.
+Baseline auto-protection works, but rule depth can increase.
 
 ### Goal
-Lightweight pattern-based filtering for common exploit probes (SQLi/XSS/path traversal/bad-bot signatures).
+Extended detection and policy controls:
+- lightweight exploit-signature coverage (SQLi/XSS/path traversal/probe sets)
+- behavior scoring evolution
+- clearer false-positive tuning controls
 
 ### Outcome
-Early request rejection before origin load.
+Earlier request rejection and lower origin exposure.
 
-## Priority 9: Backup/Restore in Web UI
+## 9) Backup/Restore in Web UI
 
 ### Why
-Backup and restore should be a guided operational workflow.
+Backup/restore should be fully guided for operators.
 
 ### Goal
-In-app backup/export and restore/import with validation and safety checks.
+In-app export/import with validation and safety guardrails.
 
 ### Outcome
-Safer disaster recovery for non-technical operators.
+Safer recovery workflows for non-technical users.
 
-## Priority 10: In-house 2FA (TOTP)
+## 10) CGNAT / IPv6 Access Strategy
 
 ### Why
-Password-only login is a single-factor risk for an internet-facing control plane.
+Direct inbound access can break under CGNAT and mixed IPv4/IPv6 environments.
 
 ### Goal
-Add built-in TOTP 2FA without cloud dependency:
-- Google Authenticator compatible
-- Bitwarden and other TOTP apps compatible
-- QR-code onboarding + manual setup key
-- backup recovery codes
-- policy mode (optional / required for admins)
+Documented and productized access modes:
+- direct public edge mode
+- CGNAT-compatible relay strategy guidance
+- IPv6-first operating model and visibility
 
 ### Outcome
-Stronger account security with minimal operator overhead and no external 2FA service lock-in.
+Predictable external reachability across modern ISP setups.
 
-## Notes
-- Priorities may change based on security incidents and operational feedback.
-- GeoIP/MMDB integration and MetricCenter are already in active use and are considered foundational.
+## 11) TCP Direct Routing (Non-HTTP Services)
+
+### Why
+Users want controlled exposure of non-HTTP protocols with minimal open ports.
+
+### Goal
+Design and implement managed TCP routing model:
+- explicit TCP listeners
+- secure route mapping and policy controls
+- logging/audit parity with HTTP stack
+
+### Outcome
+Broader protocol coverage without losing DomNexDomain governance.
+
+## Done
+
+## Smart Error Handling for HA/Origin Failures
+
+Delivered:
+- Branded Smart Error Pages with trace IDs
+- clear failure-point context (`proxy.error.*`)
+- HA all-backends-down classification with operator-friendly diagnostics
+
+## Rate Limit + Auto-Block Baseline
+
+Delivered:
+- built-in unknown-host flood detection
+- temporary auto-block (15 minutes)
+- explicit WAF audit events (`proxy.waf.temp_block.*`)
+
+## Threat Intel Management Foundation
+
+Delivered:
+- allowlist-first policy behavior
+- two-mode model (`monitor_only`, `auto_mode`)
+- Threat Intel Events/Offenders/Blocked workflows
+- XP/Level/Tier state model and compact decision badges
+- hard-block reconciliation for existing high-risk states
+- hard-block app-level edge drop with audit (`proxy.block.hard_drop`)
+
+## LogCenter + MetricCenter Separation
+
+Delivered:
+- tabular LogCenter for investigation workflows
+- dynamic filters and trace correlation
+- operational/security counters consolidated into MetricCenter
+
+## UI Style System and Branding Baseline
+
+Delivered:
+- `Monolith`, `CyberMonolith`, `Custom` profiles
+- consistent branding/logo across UI/login/error pages
+
+## SSH Bastion Baseline
+
+Delivered:
+- dedicated SSH bastion listener path
+- key-based route model with UI integration
+- audit visibility for bastion operations
+
+## Read-Only Role
+
+Delivered:
+- observer-only access mode in UI
+- non-destructive filtering/investigation workflow
+- write/delete actions blocked in read-only context
