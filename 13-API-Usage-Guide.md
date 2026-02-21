@@ -42,6 +42,40 @@ TOKEN=dnx_xxx
 curl -H "Authorization: Bearer $TOKEN" "$BASE/api/v1/me"
 ```
 
+## Golden Path (One Practical Sequence)
+
+If you only follow one sequence, use this:
+
+```bash
+# 1) Preflight + create domain
+curl -X POST -H "Authorization: Bearer $TOKEN" -H "Content-Type: application/json" \
+  -d '{"name":"example.com","dnsMode":"cloudflare","provider":"cloudflare","zoneId":""}' \
+  "$BASE/api/v1/domains/preflight"
+
+curl -X POST -H "Authorization: Bearer $TOKEN" -H "Content-Type: application/json" \
+  -d '{"name":"example.com","dnsMode":"cloudflare","certMode":"letsencrypt","provider":"cloudflare","zoneId":""}' \
+  "$BASE/api/v1/domains"
+
+# 2) Preflight + create subdomain
+curl -X POST -H "Authorization: Bearer $TOKEN" -H "Content-Type: application/json" \
+  -d '{"domain":"example.com","subdomain":"app","upstream":"http://192.168.1.50:3000","insecureTls":false,"haEnabled":false}' \
+  "$BASE/api/v1/hosts/preflight"
+
+curl -X POST -H "Authorization: Bearer $TOKEN" -H "Content-Type: application/json" \
+  -d '{"domain":"example.com","subdomain":"app","upstream":"http://192.168.1.50:3000","insecureTls":false,"haEnabled":false}' \
+  "$BASE/api/v1/hosts"
+
+# 3) Verify domain/edge status
+curl -H "Authorization: Bearer $TOKEN" "$BASE/api/v1/domains"
+curl -H "Authorization: Bearer $TOKEN" "$BASE/api/v1/hosts"
+curl -H "Authorization: Bearer $TOKEN" "$BASE/api/v1/domains/<domainId>/live-check"
+
+# 4) Correlate via logs/audit stream
+curl -H "Authorization: Bearer $TOKEN" "$BASE/api/v1/audit?limit=200"
+```
+
+Tip: capture a trace ID from edge error pages and search for it in LogCenter / audit output for direct correlation.
+
 ## Domain Actions
 
 ```bash

@@ -13,6 +13,7 @@
 - [API Tokens](./07-API-Tokens-and-Automation)
 - [Threat Intel](./18-Threat-Intel-Operations)
 - [Logservers and External SIEM](./19-Logservers-and-External-SIEM)
+- [Operating Profiles](./21-Operating-Profiles)
 - [API Usage Guide](./13-API-Usage-Guide)
 - [Product Roadmap](./14-Roadmap)
 - [Technical Reference](./20-Technical-Reference)

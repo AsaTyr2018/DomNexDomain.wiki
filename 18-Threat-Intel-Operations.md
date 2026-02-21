@@ -30,6 +30,7 @@ This page explains how to operate DomNexDomain Threat Intel in production.
 Soft block behavior:
 
 - Temporary block window is applied by policy state.
+- Soft block duration is an operator-controlled setting (`Soft Block Duration (minutes)` in Settings).
 - Decision transitions in UI:
   - `Soft set`
   - `Soft active`
@@ -39,6 +40,18 @@ Hard block behavior:
 - Source is placed in hard-block path.
 - Requests are dropped at edge (connection close).
 - Audit trail remains available for investigation.
+- Hard blocks are operationally managed objects (visible in `Blocked` view) and can be reviewed/reversed by admins.
+
+## Operator tuning knobs (important)
+
+Threat Intel behavior is intentionally tunable from Settings:
+
+- Event threshold (`Event Threshold`)
+- Offender threshold (`Offender Threshold`)
+- Monitor/Soft/Hard level boundaries
+- Soft block duration (`minutes`)
+
+This allows adapting policy to traffic reality without changing code.
 
 ## UI workflow
 

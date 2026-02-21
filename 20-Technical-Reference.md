@@ -45,6 +45,16 @@ flowchart LR
   E --> A[(Audit / LogCenter / external log targets)]
 ```
 
+## 1.1) Bypass Prevention (Assurance Statement)
+
+DomNexDomain is designed to act as the gatekeeper in front of origin services.
+
+- Origin services should accept traffic only from trusted DomNex-side network paths.
+- Direct public origin exposure should be avoided.
+- Firewall/ACL policy should enforce that edge policy is not bypassed.
+
+This preserves the intended security boundary where routing, policy, and audit controls are applied.
+
 ## 2) Security and Threat Posture
 
 Current design assumptions:
