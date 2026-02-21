@@ -47,3 +47,17 @@ If a user reports a DomNexDomain edge error page:
 2. Open Web UI -> `Logs`.
 3. Search for the trace ID with all filters on `All`.
 4. Check the matching `proxy.error.*` event metadata (source IP, path, failure context).
+
+## G) SSH Bastion login fails
+
+If SSH bastion authentication or forwarding fails:
+
+- verify the key fingerprint in client and DomNexDomain key list
+- verify key is assigned to the correct route
+- verify route target host/port
+- verify client uses jump mode (ProxyJump/ProxyCommand), not direct bastion shell login
+- verify Windows key file ACL is restricted
+
+See full client examples and fixes:
+
+- [SSH Bastion Client Guide](./16-SSH-Bastion-Client-Guide)

@@ -5,11 +5,13 @@
 - Domain (dropdown from configured domains)
 - Subdomain name (for example `music`)
 - Upstream target (for example `http://192.168.1.50:8080`)
+- Optional `SSH Bastion` checkbox (admin)
 
 ## With or without HA
 
 - Non-HA: one target server
 - HA: multiple backends + mode (`failover` or `round_robin`)
+- SSH Bastion mode: no manual upstream field required in the wizard flow
 
 ## Automatic checks
 
@@ -25,3 +27,4 @@
 - DomNexDomain creates the route
 - With Cloudflare, DNS can be provisioned automatically
 - Certificate flow starts asynchronously
+- If `SSH Bastion` is enabled, DomNexDomain also auto-creates an SSH Bastion route entry for that FQDN

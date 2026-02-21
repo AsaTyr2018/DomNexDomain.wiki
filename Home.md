@@ -14,6 +14,7 @@ This guide is intentionally written for non-technical users and operators who wa
 
 - [Domain Wizard](./03-Domain-Wizard)
 - [Subdomain Wizard](./04-Subdomain-Wizard)
+- [SSH Bastion Client Guide](./16-SSH-Bastion-Client-Guide)
 - [Subdomain Settings (HA, Auth Page, GeoIP, Maintenance/Disable)](./05-Subdomain-Settings)
 - [Users and Roles](./06-Users-and-Roles)
 - [API Tokens and Automation](./07-API-Tokens-and-Automation)
@@ -24,6 +25,7 @@ This guide is intentionally written for non-technical users and operators who wa
 - [Backup and Restore](./10-Backup-and-Restore)
 - [Troubleshooting](./11-Troubleshooting)
 - [Glossary](./12-Glossary)
+- [Support](./15-Support)
 
 ## Who is DomNexDomain for?
 
@@ -36,3 +38,8 @@ This guide is intentionally written for non-technical users and operators who wa
 - Restrict admin access to trusted networks only.
 - Rotate bootstrap credentials after first login.
 - Use `HTTPS` for all external access whenever possible.
+
+## Need Help?
+
+- GitHub issues: use the repository issue tracker for bugs and feature requests.
+- Discord: https://discord.gg/GnAUmXhfeG

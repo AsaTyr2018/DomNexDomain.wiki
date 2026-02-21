@@ -28,6 +28,7 @@ Get one domain and one subdomain online quickly.
 - Select an existing domain
 - Enter a subdomain name (for example `app`)
 - Enter an internal target (for example `http://192.168.1.20:3000`)
+- Optional: enable `SSH Bastion` (admin only) to register this FQDN in SSH Bastion flow without a manual upstream field
 - Wait for green checks, then click `Create`
 
 ## Step 4: Verify

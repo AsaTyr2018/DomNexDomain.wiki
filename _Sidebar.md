@@ -6,6 +6,7 @@
 - [First Login](./02-First-Login-and-Setup)
 - [Domain Wizard](./03-Domain-Wizard)
 - [Subdomain Wizard](./04-Subdomain-Wizard)
+- [SSH Bastion Client Guide](./16-SSH-Bastion-Client-Guide)
 - [Subdomain Settings](./05-Subdomain-Settings)
 - [Users and Roles](./06-Users-and-Roles)
 - [API Tokens](./07-API-Tokens-and-Automation)
@@ -16,3 +17,4 @@
 - [Backup and Restore](./10-Backup-and-Restore)
 - [Troubleshooting](./11-Troubleshooting)
 - [Glossary](./12-Glossary)
+- [Support](./15-Support)
