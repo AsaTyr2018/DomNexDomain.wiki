@@ -4,6 +4,7 @@
 - [Quick Start](./00-Quick-Start)
 - [Installation](./01-Installation-Bare-Metal)
 - [First Login](./02-First-Login-and-Setup)
+- [Initial Setup Assistant and OTS](./23-Initial-Setup-Assistant-and-OTS)
 - [Domain Wizard](./03-Domain-Wizard)
 - [Subdomain Wizard](./04-Subdomain-Wizard)
 - [SSH Bastion Client Guide](./16-SSH-Bastion-Client-Guide)

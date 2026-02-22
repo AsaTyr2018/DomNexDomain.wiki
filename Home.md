@@ -9,6 +9,7 @@ This guide is intentionally written for non-technical users and operators who wa
 1. [Quick Start (10 Minutes)](./00-Quick-Start)
 2. [Installation (Bare Metal)](./01-Installation-Bare-Metal)
 3. [First Login & Initial Setup](./02-First-Login-and-Setup)
+4. [Initial Setup Assistant and OTS](./23-Initial-Setup-Assistant-and-OTS)
 
 ## Topics
 
@@ -41,6 +42,7 @@ This guide is intentionally written for non-technical users and operators who wa
 
 ## What Changed Recently
 
+- New first-boot Setup Assistant with OTS unlock and setup API gating
 - `Audit Stream` has evolved into `LogCenter`:
   - full-width tabular log view
   - dynamic filters for high-volume investigations
@@ -66,11 +68,12 @@ This guide is intentionally written for non-technical users and operators who wa
 - Style system and branding:
   - `Monolith`, `CyberMonolith`, and `Custom` themes
   - logo integrated across navigation, login, and error pages
+- Dedicated `Backup` menu with encrypted packages, scheduler, FTP target, and post-restore check/cert warmup
 
 ## Important
 
 - Restrict admin access to trusted networks only.
-- Rotate bootstrap credentials after first login.
+- Complete first-boot setup immediately after installation and store admin credentials securely.
 - Use `HTTPS` for all external access whenever possible.
 
 ## Need Help?

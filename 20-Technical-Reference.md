@@ -45,6 +45,18 @@ flowchart LR
   E --> A[(Audit / LogCenter / external log targets)]
 ```
 
+## 1.2) Initialization Gate (First-Boot Security)
+
+DomNexDomain now supports an explicit uninitialized state for fresh installations.
+
+When uninitialized:
+
+- normal control-plane API routes are blocked with `setup_required`
+- only setup bootstrap endpoints are available
+- setup unlock requires a one-time setup code (OTS)
+
+This prevents accidental or opportunistic control-plane takeover before owner-led initialization is completed.
+
 ## 1.1) Bypass Prevention (Assurance Statement)
 
 DomNexDomain is designed to act as the gatekeeper in front of origin services.

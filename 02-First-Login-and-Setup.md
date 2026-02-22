@@ -1,28 +1,57 @@
 # First Login and Initial Setup
 
-## 1) Bootstrap login
+## Setup modes
 
-- Log in with `DOMNEX_BOOTSTRAP_USER` and `DOMNEX_BOOTSTRAP_PASSWORD`.
+DomNexDomain supports two first-access modes:
 
-## 2) Immediate actions
+- Setup Assistant mode (recommended): OTS-unlocked, guided flow
+- Classic bootstrap login mode: env-based bootstrap credentials
 
-- Change the admin password
-- Create at least one additional admin account
-- Store credentials in a password manager
+For new installations, use Setup Assistant mode.
 
-## 3) Check runtime settings
+## 1) Unlock setup with OTS
 
-In `Settings`:
+- Open admin endpoint.
+- Enter the one-time setup code (OTS) shown in service output/log.
+- Setup unlock is rate-limited and session-bound.
+
+## 2) Choose setup path
+
+- `Fresh setup`: new admin, baseline settings, first domain/subdomain path
+- `Restore from backup`: upload backup archive, analyze, then apply restore setup
+
+## 3) Create mandatory first admin
+
+- Define the first admin account.
+- Set strong password.
+- Configure admin network policy after first login (per-user CIDR).
+
+## 4) Baseline runtime settings
+
+After initial setup/login, verify in `Settings`:
 
 - `ACME Email`
 - `ACME Staging` (testing only)
 - `Public IPv4` (override manually for multi-WAN if needed)
-- `Base Domain` (used for `admin.<domain>`)
+- `Base Domain` (used for `admin.<domain>` endpoint strategy)
+- NTP and retention policies
 
-## 4) Optional: Cloudflare token
+## 5) Domain onboarding
 
-- Add the token in `Settings` if you use Cloudflare automation
+- Use Domain Wizard to register first domain
+- For Cloudflare mode, let automation create/align baseline records
+- Complete preflight and verification steps
 
-## 5) Reload service
+## 6) Security hardening immediately after setup
 
-- Use the reload button in the UI when needed
+- Add at least one additional admin account
+- Configure `read-only` users for auditors/operators who must not mutate state
+- Review Threat Intel mode (`Monitor only` vs `Auto mode`)
+- Configure external log forwarding if needed
+
+## Related pages
+
+- [Initial Setup Assistant and OTS](./23-Initial-Setup-Assistant-and-OTS)
+- [Users and Roles](./06-Users-and-Roles)
+- [Domain Wizard](./03-Domain-Wizard)
+- [Security Best Practices](./09-Security-Best-Practices)

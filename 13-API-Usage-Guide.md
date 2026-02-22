@@ -199,15 +199,17 @@ curl -X POST -H "Authorization: Bearer $TOKEN" "$BASE/api/v1/threat-intel/sync"
 # Threat intel views
 curl -H "Authorization: Bearer $TOKEN" "$BASE/api/v1/threat-intel/matches?hours=24&decision=all&q=&page=1&pageSize=100"
 curl -H "Authorization: Bearer $TOKEN" "$BASE/api/v1/threat-intel/offenders?hours=24&page=1&pageSize=100"
-curl -H "Authorization: Bearer $TOKEN" "$BASE/api/v1/threat-intel/targets?ip=198.51.100.10&hours=24"
+curl -H "Authorization: Bearer $TOKEN" "$BASE/api/v1/threat-intel/matches/198.51.100.10/targets?hours=24&limit=100"
 curl -H "Authorization: Bearer $TOKEN" "$BASE/api/v1/threat-intel/blocked?hours=24&q=&page=1&pageSize=100"
 
 # Allowlist overrides
 curl -H "Authorization: Bearer $TOKEN" "$BASE/api/v1/threat-intel/allowlist"
 curl -X POST -H "Authorization: Bearer $TOKEN" -H "Content-Type: application/json" \
   -d '{"ip":"198.51.100.10","reason":"trusted scanner"}' \
-  "$BASE/api/v1/threat-intel/allowlist"
-curl -X DELETE -H "Authorization: Bearer $TOKEN" "$BASE/api/v1/threat-intel/allowlist/198.51.100.10"
+  "$BASE/api/v1/threat-intel/actions/allow"
+curl -X POST -H "Authorization: Bearer $TOKEN" -H "Content-Type: application/json" \
+  -d '{"ip":"198.51.100.10"}' \
+  "$BASE/api/v1/threat-intel/actions/unallow"
 ```
 
 ## System Actions
@@ -226,6 +228,35 @@ curl -X POST -H "Authorization: Bearer $TOKEN" "$BASE/api/v1/reload"
 
 # Audit logs
 curl -H "Authorization: Bearer $TOKEN" "$BASE/api/v1/audit"
+```
+
+## Backup API
+
+```bash
+# Read backup schedule/FTP settings
+curl -H "Authorization: Bearer $TOKEN" "$BASE/api/v1/backup/settings"
+
+# Update backup schedule/FTP settings
+curl -X POST -H "Authorization: Bearer $TOKEN" -H "Content-Type: application/json" \
+  -d '{
+    "enabled": true,
+    "intervalHours": 24,
+    "passphrase": "VeryStrongPassphrase123",
+    "ftp": {
+      "enabled": true,
+      "host": "ftp.example.net",
+      "port": 21,
+      "username": "backup-user",
+      "remoteDir": "/domnex/backups",
+      "tlsMode": "explicit"
+    },
+    "ftpPassword": "FtpStrongPassword123"
+  }' \
+  "$BASE/api/v1/backup/settings"
+
+# Trigger post-restore check manually
+curl -X POST -H "Authorization: Bearer $TOKEN" -H "Content-Type: application/json" \
+  -d '{}' "$BASE/api/v1/backup/post-restore-check"
 ```
 
 ## User & Token Management

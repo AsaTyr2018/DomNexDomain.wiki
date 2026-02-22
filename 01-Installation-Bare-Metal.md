@@ -4,7 +4,7 @@
 
 - Linux (Debian/Ubuntu LTS recommended)
 - `systemd`
-- No Docker required for v1
+- No Docker required for current release line
 
 ## Default Paths
 
@@ -13,27 +13,39 @@
 - Database/state: `/var/lib/domnexdomain/`
 - Logs: `/var/log/domnexdomain/`
 
-## Basic Flow
+## Recommended install method
 
-1. Provide binary
-2. Create required directories
-3. Configure `.env`
-4. Start `systemd` service
+Use the project installer script:
+
+- `deploy/systemd/install-baremetal.sh`
+
+Script responsibilities:
+
+1. create service user and runtime directories
+2. install binary and service unit
+3. install environment template
+4. enable/restart service
+5. print first setup hint (including OTS log line when available)
 
 ## Important `.env` variables
 
-- `DOMNEX_BOOTSTRAP_USER`
-- `DOMNEX_BOOTSTRAP_PASSWORD`
 - `DOMNEX_HTTP_ADDR` (typically `:80`)
 - `DOMNEX_HTTPS_ADDR` (typically `:443`)
 - `DOMNEX_ADMIN_BIND` (for example `0.0.0.0:8443`)
 - `DOMNEX_ADMIN_ALLOWED_CIDRS` (optional fallback baseline; primary admin IP policy is configured per user in Web UI)
+- `DOMNEX_BOOTSTRAP_PASSWORD` (optional)
+
+### Bootstrap password behavior
+
+- If `DOMNEX_BOOTSTRAP_PASSWORD` is set, classic bootstrap login mode can be used.
+- If it is empty, DomNexDomain starts in setup-assistant mode (recommended).
 
 ## Verify installation
 
 - `systemctl status domnexdomain`
-- Web UI is reachable
-- Login works
+- `journalctl -u domnexdomain -n 100 --no-pager`
+- Admin endpoint is reachable
+- For fresh install: setup assistant appears and can be unlocked with OTS
 
 ## GeoIP Database (Recommended)
 
