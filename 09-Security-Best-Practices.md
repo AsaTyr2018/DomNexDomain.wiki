@@ -60,6 +60,12 @@ Threat Intel has two explicit operation modes:
 - `Monitor only`: collect and classify behavior (`XP/Level/Tier`) without automatic blocking.
 - `Auto mode`: applies temporary soft blocks and escalates hard-risk sources to hard block.
 
+Feed handling in this model:
+
+- Feed opt-in is intelligence-first, not instant deny.
+- A feed-listed IP is boosted into watch posture only when it actually hits your edge.
+- First feed-only hit starts at watch Level 3 (`Watch boost`) instead of direct hard block.
+
 Policy precedence:
 
 1. allowlist override (always first)
@@ -73,6 +79,11 @@ Hard-blocked source IPs are dropped at app edge level.
 - no rendered user-facing error body
 - connection is closed quickly
 - event remains auditable as `proxy.block.hard_drop`
+
+Lifecycle note:
+
+- Hard blocks are no longer infinite by default.
+- After long inactivity, they transition to watch state and re-enter normal decay/rehabilitation.
 
 This reduces scanner feedback and response surface while keeping operator traceability.
 

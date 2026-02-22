@@ -102,6 +102,13 @@ Decision labels are intentionally compact in the UI:
 - `Soft active`
 - `Hard set`
 - `Hard active`
+- `Watch boost`
+
+Feed policy note:
+
+- Feed matches are backend intelligence data by default.
+- They do not create immediate hard blocks on sync.
+- Enforcement starts when traffic is observed from that source.
 
 ## Health in the UI
 

@@ -25,6 +25,7 @@ This page explains how to operate DomNexDomain Threat Intel in production.
 - Applies temporary soft blocks at soft-risk levels.
 - Escalates high-risk level to hard block.
 - Hard-blocked sources are edge-dropped (`proxy.block.hard_drop`).
+- Feed intelligence does **not** directly hard-block by itself.
 
 ## Enforcement behavior
 
@@ -43,6 +44,7 @@ Hard block behavior:
 - Audit trail remains available for investigation.
 - Hard blocks are operationally managed objects (visible in `Blocked` view) and can be reviewed/reversed by admins.
 - Hard-block state is reused by SSH bastion source checks (`:2222`) so abusive IPs are denied before auth processing.
+- Lifecycle transition: after 60 days of inactivity, a hard-blocked source is moved to `watch` state at Level 3 instead of staying permanently blocked forever.
 
 ## Operator tuning knobs (important)
 
@@ -63,6 +65,14 @@ Current baseline decay is intentionally conservative:
 - Level decay is slow (72-hour step-down cadence).
 - Full automatic state cleanup requires sustained inactivity (>= 72h), zero XP/level, and no active block.
 - While a source is actively soft-blocked or hard-blocked, decay is paused for that source.
+- After hard-block watch transition, normal decay/rehabilitation resumes.
+
+## Feed Opt-In behavior (false-positive safe)
+
+- External threat feeds are stored as backend intelligence, not immediate enforcement.
+- A feed-listed IP is only acted on when it actually sends traffic to your edge.
+- On first real access with feed-only signal, the source enters `watch` with a Level 3 boost (`Watch boost`) rather than instant block.
+- This keeps high-risk context while reducing false-positive permanent bans.
 
 This keeps repeat offenders visible longer and reduces premature rehabilitation.
 
@@ -99,6 +109,7 @@ Compact UI labels:
 - `Soft active`
 - `Hard set`
 - `Hard active`
+- `Watch boost`
 
 ## Recommended operating pattern
 
@@ -110,5 +121,4 @@ Compact UI labels:
 
 ## Troubleshooting notes
 
-- If an old offender reached hard level during monitor phase, switch/save `Auto mode` and refresh Threat Intel to reconcile hard-block materialization.
 - For LAN/hairpin tests, some detections may be intentionally bypassed as internal traffic.

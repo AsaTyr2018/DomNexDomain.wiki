@@ -51,6 +51,9 @@ This guide is intentionally written for non-technical users and operators who wa
   - two policy modes: `Monitor only` and `Auto mode`
   - allowlist-first behavior across both modes
   - XP/Level/Tier model with offender and blocked views
+  - feed intelligence is backend-first (no direct hard block on feed sync)
+  - first real feed-only access enters `Watch boost` (Level 3) instead of instant block
+  - hard blocks age into watch state after long inactivity for controlled lifecycle
   - hard-block requests are edge-dropped (`proxy.block.hard_drop`) instead of rendered as normal error pages
 - Smart error pages:
   - branded DomNexDomain pages for routing/policy/origin failures
