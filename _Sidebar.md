@@ -18,6 +18,7 @@
 - [Product Roadmap](./14-Roadmap)
 - [Technical Reference](./20-Technical-Reference)
 - [Logs and Monitoring](./08-Logs-Monitoring-and-Health)
+- [Data Retention](./22-Data-Retention-and-Privacy-Baseline)
 - [Security](./09-Security-Best-Practices)
 - [Backup and Restore](./10-Backup-and-Restore)
 - [Troubleshooting](./11-Troubleshooting)

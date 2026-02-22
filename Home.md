@@ -26,6 +26,7 @@ This guide is intentionally written for non-technical users and operators who wa
 - [Product Roadmap](./14-Roadmap)
 - [Technical Reference](./20-Technical-Reference)
 - [Logs, Monitoring, and Health](./08-Logs-Monitoring-and-Health)
+- [Data Retention and Privacy Baseline](./22-Data-Retention-and-Privacy-Baseline)
 - [Security Best Practices](./09-Security-Best-Practices)
 - [Backup and Restore](./10-Backup-and-Restore)
 - [Troubleshooting](./11-Troubleshooting)
@@ -55,6 +56,10 @@ This guide is intentionally written for non-technical users and operators who wa
   - first real feed-only access enters `Watch boost` (Level 3) instead of instant block
   - hard blocks age into watch state after long inactivity for controlled lifecycle
   - hard-block requests are edge-dropped (`proxy.block.hard_drop`) instead of rendered as normal error pages
+- Retention controls in `Settings -> Advanced`:
+  - configurable data retention per data domain
+  - automatic daily purge job
+  - audit evidence via `retention.purge` actions in LogCenter
 - Smart error pages:
   - branded DomNexDomain pages for routing/policy/origin failures
   - embedded trace IDs for direct log correlation

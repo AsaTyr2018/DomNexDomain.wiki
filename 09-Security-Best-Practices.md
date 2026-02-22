@@ -101,3 +101,10 @@ Use it as your primary correlation key:
 2. Open LogCenter.
 3. Search trace ID with broad filters (`All`) first.
 4. Narrow by namespace/action/source for root cause.
+
+## 12) Enforce retention policy
+
+- Configure retention in `Settings -> Advanced` and keep it explicit.
+- Do not run with unlimited audit/traffic/threat history.
+- Validate periodic purge execution through `retention.purge` events in LogCenter.
+- Keep backup retention aligned with database retention.

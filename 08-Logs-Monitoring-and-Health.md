@@ -156,3 +156,13 @@ Tracked data includes:
 - unique visitors (IP-hash based)
 
 This allows historical stats in the UI even after service restarts.
+
+## Retention and purge operations
+
+DomNexDomain includes retention controls in `Settings -> Advanced`.
+
+- Retention values are configurable per data domain (audit, traffic, visitor hashes, threat intel, blocked IPs, login attempts, password reset tokens).
+- A daily background job purges expired records.
+- Purge actions are auditable via `retention.purge` in LogCenter.
+
+See: [Data Retention and Privacy Baseline](./22-Data-Retention-and-Privacy-Baseline)
