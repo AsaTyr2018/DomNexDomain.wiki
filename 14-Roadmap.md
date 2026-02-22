@@ -27,6 +27,8 @@ DomRoute is planned as a separate product (Project 2), not a DomNex roadmap item
 DomRoute vision (high-level):
 - A private, trust-based mesh network for friends, teams, and known peers.
 - Secure communication and shared resources across distributed locations in an SD-WAN-inspired architecture.
+- DomRoute is not an anonymity network. It is a controlled, identity-bound private infrastructure fabric.
+- Designed for known peers, not unknown internet participants.
 - Dual operating model:
   - standalone mode (autonomous operation)
   - DomNex integration mode (clear responsibility split)
