@@ -27,7 +27,7 @@
 - `DOMNEX_HTTP_ADDR` (typically `:80`)
 - `DOMNEX_HTTPS_ADDR` (typically `:443`)
 - `DOMNEX_ADMIN_BIND` (for example `0.0.0.0:8443`)
-- `DOMNEX_ADMIN_ALLOWED_CIDRS` (critical for security)
+- `DOMNEX_ADMIN_ALLOWED_CIDRS` (optional fallback baseline; primary admin IP policy is configured per user in Web UI)
 
 ## Verify installation
 

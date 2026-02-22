@@ -1,93 +1,97 @@
 # Security Best Practices
 
-## 1) Restrict admin access
+## 1) Control-plane access policy
 
-Use `DOMNEX_ADMIN_ALLOWED_CIDRS` strictly.
+Use per-user IP policy in `Users`:
+
+- define `IP Access CIDRs` for each admin/operator account that needs restricted source ranges
+- use `Disable IP check` only when explicitly required
+- keep the admin bind endpoint internal when possible
+
+Optional runtime baseline:
+
+- `DOMNEX_ADMIN_ALLOWED_CIDRS` can still be used as fallback baseline policy
+- if a user has explicit CIDRs configured in Web UI, user-level policy takes precedence
 
 ## 2) Expose only required ports
 
-- External: usually only `80` and `443`
-- Admin port: keep internal or tightly restricted
+- Public web entry: `80` and `443`
+- Admin UI/API port: keep LAN-only or tightly filtered (for example `8443`)
+- Optional SSH Bastion: expose only one dedicated bastion port (for example `2222`) instead of exposing many host SSH ports
 
-## 3) Passwords and tokens
+## 3) Authentication and credentials
 
 - Use long random passwords
-- Rotate tokens regularly
-- Never share tokens in chats or screenshots
+- Rotate API tokens regularly
+- Never share credentials/tokens in chat, screenshots, or issue tickets
+- Prefer dedicated user accounts over shared admin credentials
 
-## 4) Least privilege
+## 4) Least privilege and role design
 
-- Prefer domain-admin over global admin
-- Use minimal token scopes
+- Use `read-only` for auditors/observers
+- Use `domain-admin` for scoped operational ownership
+- Reserve global `admin` for platform owners
+- Grant minimal token scopes for automation
 
-## 5) Secure internal upstreams
+## 5) Upstream transport security
 
 - Use internal TLS when possible
-- Use `No TLS Verify` only when technically necessary
+- Use `No TLS Verify` only when technically unavoidable (for example temporary self-signed transition)
+- Revisit and remove `No TLS Verify` once proper cert chain is available
 
-## 6) Watch audit signals
+## 6) Observe and respond quickly
 
-- Monitor failed logins
-- Investigate unexpected configuration changes quickly
-- Monitor `proxy.waf.*` events for recurring scanner/flood sources
+- Monitor failed login events and unusual source IP patterns
+- Investigate unexpected config changes immediately
+- Track recurring `proxy.waf.*` and `threatintel.*` activity in LogCenter
 
-## 7) Treat GeoIP DB as runtime data
+## 7) WAF baseline behavior (temporary by design)
 
-- MMDB files are local runtime assets, not source code.
-- Do not commit `.mmdb` files to git.
-- Keep the DB on the server at:
-  - `/var/lib/domnexdomain/geoip/IP2LOCATION-LITE-DB1.MMDB`
-- Official download source:
-  - `https://download.ip2location.com/lite/`
+DomNexDomain WAF baseline mitigates unknown-host flood patterns.
 
-## 8) Understand temporary edge auto-blocking
-
-DomNexDomain includes a built-in WAF baseline for unknown-host flood mitigation.
-
-- Blocks are temporary (15 minutes), not permanent.
-- Temporary block events are auditable in LogCenter:
+- Temporary block window: 15 minutes
+- Auditable actions:
   - `proxy.waf.temp_block.set`
   - `proxy.waf.temp_block.hit`
-- Do not overreact to a single temporary block event.
-- Escalate only if the same source keeps reappearing after TTL expiration.
+- No permanent auto-ban in baseline WAF path
 
-This model reduces noise and risk while avoiding accidental long-term lockouts.
+## 8) Threat Intel behavior (allowlist-first)
 
-## 9) Threat Intel policy model (allowlist-first)
+Threat Intel modes:
 
-Threat Intel has two explicit operation modes:
+- `Monitor only`: classify and learn (`XP/Level/Tier`) without auto-enforcement
+- `Auto mode`: soft/hard enforcement according to policy thresholds
 
-- `Monitor only`: collect and classify behavior (`XP/Level/Tier`) without automatic blocking.
-- `Auto mode`: applies temporary soft blocks and escalates hard-risk sources to hard block.
+Feed opt-in behavior:
 
-Feed handling in this model:
-
-- Feed opt-in is intelligence-first, not instant deny.
-- A feed-listed IP is boosted into watch posture only when it actually hits your edge.
-- First feed-only hit starts at watch Level 3 (`Watch boost`) instead of direct hard block.
+- Feeds are backend intelligence, not immediate block material
+- Feed-listed IPs are enforced only when they actually send traffic
+- First feed-only access uses `Watch boost` (Level 3) instead of direct hard block
 
 Policy precedence:
 
-1. allowlist override (always first)
-2. policy mode behavior
-3. enforcement/audit output
+1. allowlist override
+2. mode + thresholds
+3. enforcement output
 
-## 10) Hard-block behavior is edge-drop
+## 9) Hard-block semantics
 
-Hard-blocked source IPs are dropped at app edge level.
+- Hard-blocked sources are edge-dropped (`proxy.block.hard_drop`)
+- No rendered content is sent to blocked scanners
+- Hard-block lifecycle is bounded:
+  - after long inactivity, hard-block state transitions into watch state
+  - normal decay/rehabilitation continues from there
 
-- no rendered user-facing error body
-- connection is closed quickly
-- event remains auditable as `proxy.block.hard_drop`
+## 10) GeoIP runtime asset hygiene
 
-Lifecycle note:
+- MMDB files are runtime data, not source code
+- Never commit `.mmdb` files to git
+- Use server-local path:
+  - `/var/lib/domnexdomain/geoip/IP2LOCATION-LITE-DB1.MMDB`
+- Official source:
+  - `https://download.ip2location.com/lite/`
 
-- Hard blocks are no longer infinite by default.
-- After long inactivity, they transition to watch state and re-enter normal decay/rehabilitation.
-
-This reduces scanner feedback and response surface while keeping operator traceability.
-
-## 11) Use Smart Error trace IDs in incident response
+## 11) Incident response with trace IDs
 
 Smart edge error pages expose a trace ID directly to the requester.
 

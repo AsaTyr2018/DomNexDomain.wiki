@@ -4,7 +4,8 @@
 
 Possible reasons:
 
-- `DOMNEX_ADMIN_ALLOWED_CIDRS` blocks source IP
+- user-level `IP Access CIDRs` policy does not include your current source IP
+- fallback `DOMNEX_ADMIN_ALLOWED_CIDRS` baseline does not include your source IP (when no per-user override exists)
 - DNS points to wrong address
 - Browser has stale cookies
 

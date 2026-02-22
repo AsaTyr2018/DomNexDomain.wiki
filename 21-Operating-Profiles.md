@@ -11,7 +11,7 @@ Use this profile for first deployment and small operator teams.
 Baseline posture:
 
 - HTTPS/TLS enabled
-- Admin network restriction (CIDR allowlist)
+- Admin access policy via per-user CIDR controls (with optional runtime fallback baseline)
 - Baseline threat protections enabled
 - Single upstream routing per subdomain
 - LogCenter enabled for investigation
