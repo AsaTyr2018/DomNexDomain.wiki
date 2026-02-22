@@ -18,6 +18,24 @@ Compact overview of active and completed workstreams.
 | P11 | CGNAT / IPv6 Access Strategy | Clear operating modes for direct edge, relay guidance, IPv6-first visibility |
 | P12 | TCP Direct Routing | Managed non-HTTP TCP listeners with policy/audit parity |
 | P13 | External Log Streaming / SIEM (Phase 2) | Collector-specific profiles (Elastic/Loki/Splunk), redaction policy packs, resilient retry/backoff queues |
+| P14 | DomRoute Integration Adapter | DomNex-side adapter for linking to a separate DomRoute deployment (integration settings, scoped API sync, health/status visibility, and ownership-safe handoff for domain/cert/user boundaries) |
+
+## Separate Product Initiative: DomRoute
+
+DomRoute is planned as a separate product (Project 2), not a DomNex roadmap item by itself.
+
+DomRoute vision (high-level):
+- A private, trust-based mesh network for friends, teams, and known peers.
+- Secure communication and shared resources across distributed locations in an SD-WAN-inspired architecture.
+- Dual operating model:
+  - standalone mode (autonomous operation)
+  - DomNex integration mode (clear responsibility split)
+- Invite-based onboarding and automated trust establishment
+- Mesh-only DNS with distributed node synchronization
+- Node-owned resource publishing with policy-controlled forwarding
+- Strict public/private traffic-plane separation (fail-closed guardrails)
+- Heartbeat-based topology map and mesh health visibility
+- Controlled LAN gateway access with allowlisted DNS visibility
 
 ## Done
 
