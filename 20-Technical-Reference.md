@@ -95,6 +95,10 @@ It supports governance and auditability through:
 - structured audit trails
 - external log forwarding (`Settings -> Logservers`)
 
+IP addresses are treated as operational security data and are subject to retention limits.
+
+DomNexDomain does not automatically ensure legal compliance. Operators remain responsible for lawful use.
+
 This enables operators to map implementation controls to their own regulatory and policy frameworks.
 
 ## 5) HA Concept (Current + WIP)

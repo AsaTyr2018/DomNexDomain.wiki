@@ -9,6 +9,7 @@ The retention worker runs automatically (daily) and purges old operational/secur
 - Keeps security telemetry useful while limiting long-term personal data storage
 - Reduces legal/privacy risk for internet-exposed homelab and small-team deployments
 - Prevents unbounded growth of logs/metrics/threat data
+- IP addresses are treated as operational security data and are subject to retention limits.
 
 ## Default policy (Balanced baseline)
 
@@ -43,6 +44,10 @@ The retention worker runs automatically (daily) and purges old operational/secur
 
 - `retention.purge` events are written to LogCenter when records are removed.
 - Settings are persisted in runtime config and survive service restarts.
+
+## Legal responsibility
+
+DomNexDomain does not automatically ensure legal compliance. Operators remain responsible for lawful use.
 
 ## Suggested profile presets
 
