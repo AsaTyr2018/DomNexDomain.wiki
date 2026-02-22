@@ -86,10 +86,13 @@ Policy precedence:
 
 - MMDB files are runtime data, not source code
 - Never commit `.mmdb` files to git
-- Use server-local path:
+- Use server-local paths:
   - `/var/lib/domnexdomain/geoip/IP2LOCATION-LITE-DB1.MMDB`
-- Official source:
+  - `/var/lib/domnexdomain/geoip/dbip-country-lite.mmdb`
+- Free sources:
   - `https://download.ip2location.com/lite/`
+  - `https://db-ip.com/db/download/ip-to-country-lite`
+- Prefer multi-database fallback to reduce unknown-country (`ZZ`) rates.
 
 ## 11) Incident response with trace IDs
 

@@ -130,7 +130,13 @@ Filters:
 
 Views:
 
-- Geo request map via `Open Geo Map` modal (country bubble map)
+- Geo request map via `Open Geo Map` modal with three modes:
+  - `Historical`: aggregated request distribution
+  - `Live Trace`: real-time incoming request points with 10s TTL (active only while map is open in live mode)
+  - `Threat Intel Map`: active threat-intel geography by risk state
+    - green = monitor
+    - yellow = soft block
+    - red = hard block
 - Country breakdown with request totals and status classes (`2xx`, `3xx`, `4xx`, `5xx`)
 - `ZZ Breakdown` for unknown-country traffic per subdomain
 
