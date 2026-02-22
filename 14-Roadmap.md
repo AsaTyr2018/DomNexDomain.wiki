@@ -19,6 +19,7 @@ Compact overview of active and completed workstreams.
 | P12 | TCP Direct Routing | Managed non-HTTP TCP listeners with policy/audit parity |
 | P13 | External Log Streaming / SIEM (Phase 2) | Collector-specific profiles (Elastic/Loki/Splunk), redaction policy packs, resilient retry/backoff queues |
 | P14 | DomRoute Integration Adapter | DomNex-side adapter for linking to a separate DomRoute deployment (integration settings, scoped API sync, health/status visibility, and ownership-safe handoff for domain/cert/user boundaries) |
+| P15 | Authorized External Integration Framework | Generic DomNex integration host for allowlisted companion apps (`DomHA`, `DomRoute`, `DomHost`): secure pairing handshake, scoped app credentials, capability-driven UI contributions (schema-based), and strict ownership/permission guardrails |
 
 ## Separate Product Initiative: DomRoute
 
