@@ -17,7 +17,13 @@ See [Prerequisites](./24-Prerequisites) for runtime vs build-time dependency det
 
 ## Recommended install method
 
-Use the project installer script:
+For easiest onboarding (including build dependencies), use:
+
+- `deploy/systemd/setup-appliance.sh`
+
+This helper installs required build tooling (Go + Node.js), builds DomNexDomain, then installs the service.
+
+Advanced/manual path:
 
 - `deploy/systemd/install-baremetal.sh`
 

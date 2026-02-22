@@ -40,6 +40,22 @@ Then install with:
 sudo ./deploy/systemd/install-baremetal.sh ./build/domnexdomain
 ```
 
+## One-command appliance setup (recommended for non-technical operators)
+
+DomNexDomain includes an appliance helper script that can install build dependencies, compile the project, and install the service in one flow:
+
+```bash
+sudo ./deploy/systemd/setup-appliance.sh
+```
+
+This script currently targets Debian/Ubuntu (`apt-get`) and performs:
+
+1. base package install
+2. Node.js/npm install/upgrade (if needed)
+3. Go toolchain install/upgrade (matching `go.mod` requirement)
+4. UI + backend build
+5. systemd install/restart via `install-baremetal.sh`
+
 ## What install-baremetal.sh does
 
 `deploy/systemd/install-baremetal.sh`:
