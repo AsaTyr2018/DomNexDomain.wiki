@@ -130,7 +130,7 @@ Filters:
 
 Views:
 
-- Geo request map (country bubble map)
+- Geo request map via `Open Geo Map` modal (country bubble map)
 - Country breakdown with request totals and status classes (`2xx`, `3xx`, `4xx`, `5xx`)
 - `ZZ Breakdown` for unknown-country traffic per subdomain
 
