@@ -8,6 +8,7 @@ Get one domain and one subdomain online quickly.
 
 - DomNexDomain is running as a service
 - Ports `80` and `443` are forwarded to your server
+- If you use SSH Bastion, forward port `2222` to your DomNexDomain server
 - You can access the admin endpoint
 
 ## Step 1: Complete first-boot setup (fresh install only)
@@ -34,6 +35,7 @@ Get one domain and one subdomain online quickly.
 - Enter subdomain name (for example `app`)
 - Enter internal target (for example `http://192.168.1.20:3000`)
 - Optional: enable `SSH Bastion` (admin only) to register this FQDN in SSH Bastion flow without a manual upstream field
+- For Bastion access, connect via `<fqdn>:2222` with assigned key material
 - Wait for green checks, then click `Create`
 
 ## Step 5: Verify
