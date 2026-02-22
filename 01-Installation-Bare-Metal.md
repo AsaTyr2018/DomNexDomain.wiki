@@ -6,6 +6,8 @@
 - `systemd`
 - No Docker required for current release line
 
+See [Prerequisites](./24-Prerequisites) for runtime vs build-time dependency details.
+
 ## Default Paths
 
 - Binary: `/usr/bin/domnexdomain`
@@ -18,6 +20,8 @@
 Use the project installer script:
 
 - `deploy/systemd/install-baremetal.sh`
+
+Important: the script installs a prebuilt binary. It does not compile Go/Node sources.
 
 Script responsibilities:
 

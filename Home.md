@@ -7,9 +7,10 @@ This guide is intentionally written for non-technical users and operators who wa
 ## Recommended Start
 
 1. [Quick Start (10 Minutes)](./00-Quick-Start)
-2. [Installation (Bare Metal)](./01-Installation-Bare-Metal)
-3. [First Login & Initial Setup](./02-First-Login-and-Setup)
-4. [Initial Setup Assistant and OTS](./23-Initial-Setup-Assistant-and-OTS)
+2. [Prerequisites](./24-Prerequisites)
+3. [Installation (Bare Metal)](./01-Installation-Bare-Metal)
+4. [First Login & Initial Setup](./02-First-Login-and-Setup)
+5. [Initial Setup Assistant and OTS](./23-Initial-Setup-Assistant-and-OTS)
 
 ## Topics
 
