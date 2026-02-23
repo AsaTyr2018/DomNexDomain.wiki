@@ -17,7 +17,10 @@ Validation status: reviewed and reconciled with current implementation on **Febr
 | P9 | Advanced WAF / Threat Intel | Expanded signatures, behavior evolution, false-positive tuning |
 | P11 | CGNAT / IPv6 Access Strategy | Clear operating modes for direct edge, relay guidance, IPv6-first visibility |
 | P12 | TCP Direct Routing | Managed non-HTTP TCP listeners with policy/audit parity |
-| P13 | External Log Streaming / SIEM (Phase 2) | Collector-specific profiles (Elastic/Loki/Splunk), redaction policy packs, resilient retry/backoff queues |
+| P13 | External Log Streaming / SIEM (Phase 2) | Delivery umbrella for advanced SIEM integration (see P13a/P13b/P13c subtasks) |
+| P13a | SIEM Collector Profiles | Collector-specific templates and payload mappings for Elastic, Loki, Splunk HEC |
+| P13b | Redaction Policy Packs | Configurable outbound redaction/masking for sensitive fields before forwarding |
+| P13c | Resilient Delivery Queue | Persistent queue/outbox with retry/backoff, health metrics, and failure visibility |
 | P14 | Authorized External Integration Adapter Platform (incl. DomRoute) | Unified DomNex integration platform for allowlisted companion apps (`DomHA`, `DomRoute`, `DomHost`), including DomRoute adapter flow: secure pairing handshake, scoped app credentials, capability-driven UI contributions (schema-based), integration settings, sync/health visibility, and ownership-safe handoff for domain/cert/user boundaries |
 
 ## Separate Product Initiative: DomRoute
