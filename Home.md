@@ -45,6 +45,11 @@ This guide is intentionally written for non-technical users and operators who wa
 ## What Changed Recently
 
 - New first-boot Setup Assistant with OTS unlock and setup API gating
+- In-house MFA/2FA upgrades:
+  - per-role MFA enforcement in `Settings -> MFA` (`admin`, `domain-admin`, `read-only`)
+  - per-user MFA self-service in `My Account`
+  - admin MFA reset with break-glass operational path
+  - security coupling: `Disable IP check` is only allowed for MFA-enabled users
 - `Audit Stream` has evolved into `LogCenter`:
   - full-width tabular log view
   - dynamic filters for high-volume investigations
@@ -71,6 +76,11 @@ This guide is intentionally written for non-technical users and operators who wa
   - `Monolith`, `CyberMonolith`, and `Custom` themes
   - logo integrated across navigation, login, and error pages
 - Dedicated `Backup` menu with encrypted packages, scheduler, FTP target, and post-restore check/cert warmup
+- GeoIP data pipeline upgrades:
+  - multi-source ingest (`.mmdb`, `.csv`, `.mmdb.gz`, `.csv.gz`, `.zip`)
+  - compiled Source-of-Truth MMDB for runtime lookups
+  - auto-compile on upload/start + scheduled compile checks
+  - `Settings -> GeoIP Sources` now includes source index, dataset stats, and upload progress
 
 ## Important
 

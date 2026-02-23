@@ -57,33 +57,35 @@ Script responsibilities:
 - Admin endpoint is reachable
 - For fresh install: setup assistant appears and can be unlocked with OTS
 
-## GeoIP Databases (Recommended)
+## GeoIP Sources and Compiler (Recommended)
 
-DomNexDomain can use one or multiple local MMDB files for country detection (better stability than remote API-only lookups and reduced `ZZ` unknowns).
+DomNexDomain uses a GeoIP source-pool plus a compiled Source-of-Truth database.
 
-- Source A (free): `https://download.ip2location.com/lite/`
-- Package A: `IP2LOCATION-LITE-DB1.MMDB.ZIP`
-- Source B (free): `https://db-ip.com/db/download/ip-to-country-lite`
-- Package B: `dbip-country-lite-YYYY-MM.mmdb.gz` (extract to `.mmdb`)
-- Target directory: `/var/lib/domnexdomain/geoip/`
-- Typical file paths:
-  - `/var/lib/domnexdomain/geoip/IP2LOCATION-LITE-DB1.MMDB`
-  - `/var/lib/domnexdomain/geoip/dbip-country-lite.mmdb`
+- Upload pool directory: `/var/lib/domnexdomain/geoip-sources`
+- Compiled Source-of-Truth: `/var/lib/domnexdomain/geoip-compiled/domnex-country.mmdb`
+- Supported upload formats (Web UI): `.mmdb`, `.csv`, `.mmdb.gz`, `.csv.gz`, `.zip`
+- ZIP rule: archive must contain exactly one `.mmdb` or `.csv`
 
-Example:
+Compiler behavior:
 
-```bash
-sudo mkdir -p /var/lib/domnexdomain/geoip
-cd /tmp
-curl -LO https://download.ip2location.com/lite/IP2LOCATION-LITE-DB1.MMDB.ZIP
-sudo unzip -o IP2LOCATION-LITE-DB1.MMDB.ZIP -d /var/lib/domnexdomain/geoip
-curl -LO https://download.db-ip.com/free/dbip-country-lite-2026-02.mmdb.gz
-gzip -dc dbip-country-lite-2026-02.mmdb.gz | sudo tee /var/lib/domnexdomain/geoip/dbip-country-lite.mmdb > /dev/null
-sudo chown -R domnexdomain:domnexdomain /var/lib/domnexdomain/geoip
-sudo systemctl restart domnexdomain
-```
+- compile on service start
+- compile after source upload
+- hourly check for source changes
+- nightly force compile
 
-Optional explicit order:
+Use `Settings -> GeoIP Sources` for:
 
-- `DOMNEX_GEOIP_MMDBS=/var/lib/domnexdomain/geoip/dbip-country-lite.mmdb,/var/lib/domnexdomain/geoip/IP2LOCATION-LITE-DB1.MMDB`
-- `DOMNEX_GEOIP_MMDB=/path/to/primary.mmdb` (legacy single-path override)
+- source upload
+- source index
+- compile and dataset statistics
+- upload progress feedback
+
+Free dataset providers:
+
+- `https://download.ip2location.com/lite/`
+- `https://db-ip.com/db/download/ip-to-country-lite`
+
+Legacy/manual fallback remains available:
+
+- `DOMNEX_GEOIP_MMDBS=/path/a.mmdb,/path/b.mmdb`
+- `DOMNEX_GEOIP_MMDB=/path/to/primary.mmdb`

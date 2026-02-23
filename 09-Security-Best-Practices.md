@@ -97,15 +97,16 @@ Policy precedence:
 
 ## 10) GeoIP runtime asset hygiene
 
-- MMDB files are runtime data, not source code
-- Never commit `.mmdb` files to git
-- Use server-local paths:
-  - `/var/lib/domnexdomain/geoip/IP2LOCATION-LITE-DB1.MMDB`
-  - `/var/lib/domnexdomain/geoip/dbip-country-lite.mmdb`
+- GeoIP source files are runtime data, not source code.
+- Never commit source datasets (`.mmdb`, `.csv`, `.gz`, `.zip`) to git.
+- Use DomNex source-pool and compiled output paths:
+  - `/var/lib/domnexdomain/geoip-sources`
+  - `/var/lib/domnexdomain/geoip-compiled/domnex-country.mmdb`
+- Use `Settings -> GeoIP Sources` for controlled uploads and compile visibility.
 - Free sources:
   - `https://download.ip2location.com/lite/`
   - `https://db-ip.com/db/download/ip-to-country-lite`
-- Prefer multi-database fallback to reduce unknown-country (`ZZ`) rates.
+- Keep multiple high-quality sources to reduce unknown-country (`ZZ`) rates.
 
 ## 11) Incident response with trace IDs
 
