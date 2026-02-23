@@ -21,6 +21,7 @@ This guide is intentionally written for non-technical users and operators who wa
 - [Dashboard Widget Guide](./25-Dashboard-Widget-Guide)
 - [UI Style Profiles and Branding](./17-UI-Style-Profiles-and-Branding)
 - [Users and Roles](./06-Users-and-Roles)
+- [Identity Providers (LDAP + OIDC)](./26-Identity-Providers-LDAP-and-OIDC)
 - [API Tokens and Automation](./07-API-Tokens-and-Automation)
 - [Threat Intel Operations](./18-Threat-Intel-Operations)
 - [Logservers and External SIEM](./19-Logservers-and-External-SIEM)

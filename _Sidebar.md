@@ -13,6 +13,7 @@
 - [Dashboard Widget Guide](./25-Dashboard-Widget-Guide)
 - [UI Styles and Branding](./17-UI-Style-Profiles-and-Branding)
 - [Users and Roles](./06-Users-and-Roles)
+- [Identity Providers (LDAP + OIDC)](./26-Identity-Providers-LDAP-and-OIDC)
 - [API Tokens](./07-API-Tokens-and-Automation)
 - [Threat Intel](./18-Threat-Intel-Operations)
 - [Logservers and External SIEM](./19-Logservers-and-External-SIEM)

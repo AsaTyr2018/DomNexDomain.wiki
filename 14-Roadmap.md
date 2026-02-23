@@ -8,7 +8,6 @@ Validation status: reviewed and reconciled with current implementation on **Febr
 
 | Priority | Workstream | Scope |
 |---|---|---|
-| P2 | External Identity Providers (LDAP / OIDC / OAuth2) | Optional external auth, role/group mapping (`admin`/`domain-admin`/`read-only`), domain-scope mapping, local break-glass fallback |
 | P4 | Alerting Channels | Webhook/Discord/E-Mail for HA, cert, auth, threat spikes |
 | P5 | Certificate Center | Dedicated lifecycle page, expiry windows, renewal history |
 | P6 | Deep Traffic Drilldown | Top paths, status trends, source hotspots, optional referrer insights |
@@ -22,6 +21,11 @@ Validation status: reviewed and reconciled with current implementation on **Febr
 | P13b | Redaction Policy Packs | Configurable outbound redaction/masking for sensitive fields before forwarding |
 | P13c | Resilient Delivery Queue | Persistent queue/outbox with retry/backoff, health metrics, and failure visibility |
 | P14 | Authorized External Integration Adapter Platform (incl. DomRoute) | Unified DomNex integration platform for allowlisted companion apps (`DomHA`, `DomRoute`, `DomHost`), including DomRoute adapter flow: secure pairing handshake, scoped app credentials, capability-driven UI contributions (schema-based), integration settings, sync/health visibility, and ownership-safe handoff for domain/cert/user boundaries |
+
+## Considerations
+
+- SAML federation is currently parked as a **consideration** and not part of the active local-first implementation scope.
+- Current identity provider focus remains LDAP and OIDC/OAuth2.
 
 ## Separate Product Initiative: DomRoute
 
@@ -46,6 +50,7 @@ DomRoute vision (high-level):
 
 | Workstream | Delivered |
 |---|---|
+| External Identity Providers (LDAP + OIDC/OAuth2) | LDAP and OIDC are implemented in `Settings -> Identity Providers`, including role/group mapping (`admin`/`domain-admin`/`read-only`), external-user provisioning, and local break-glass fallback |
 | Smart Error Handling | Branded smart errors, trace IDs, HA/origin classification |
 | Rate Limit + Auto-Block Baseline | Unknown-host flood detection, 15m temp block, WAF audit events |
 | Threat Intel Foundation | Allowlist-first, 2-mode model, Events/Offenders/Blocked views, XP/Level/Tier, hard-block reconcile, edge hard-drop audit |

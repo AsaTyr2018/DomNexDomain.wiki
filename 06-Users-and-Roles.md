@@ -52,6 +52,12 @@ Buttons for write actions are disabled in the UI, and server-side write endpoint
 - Admin-side MFA reset for managed users
 - Read-only users are intentionally limited to view workflows
 
+## External identity providers
+
+- LDAP and OIDC users are mapped to the same DomNex roles (`admin`, `domain-admin`, `read-only`).
+- External users are provisioned/updated as managed external accounts after successful login.
+- Detailed setup and mapping guidance: [Identity Providers (LDAP + OIDC)](./26-Identity-Providers-LDAP-and-OIDC)
+
 ## MFA and IP policy coupling
 
 DomNexDomain enforces this rule server-side:
