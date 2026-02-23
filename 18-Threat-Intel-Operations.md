@@ -29,6 +29,15 @@ This page explains how to operate DomNexDomain Threat Intel in production.
 
 ## Enforcement behavior
 
+Deterministic enforcement order on edge requests:
+
+1. hard blocked IP list check
+2. Threat Intel evaluation (signals -> XP/Level/Tier -> decision)
+3. WAF temporary unknown-host check
+4. route and policy gates
+
+First terminal decision wins.
+
 Soft block behavior:
 
 - Temporary block window is applied by policy state.
@@ -66,6 +75,23 @@ Current baseline decay is intentionally conservative:
 - Full automatic state cleanup requires sustained inactivity (>= 72h), zero XP/level, and no active block.
 - While a source is actively soft-blocked or hard-blocked, decay is paused for that source.
 - After hard-block watch transition, normal decay/rehabilitation resumes.
+
+## Formal state model (operator view)
+
+States:
+- `monitoring`
+- `watch`
+- `softblock_active`
+- `hardblock`
+- `rehabilitated`
+
+Key transitions:
+- external feed-only hit -> `watch`
+- level >= soft threshold in auto mode -> `softblock_active`
+- level >= hard threshold in auto mode -> `hardblock`
+- soft block expiry -> `monitoring|watch`
+- hard-block idle-lifecycle downgrade -> `watch`
+- sustained cooling (xp=0, level=0, idle window) -> `rehabilitated`
 
 ## Feed Opt-In behavior (false-positive safe)
 

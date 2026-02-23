@@ -39,6 +39,12 @@ Break-glass recovery (local only):
   - `domnexdomain mfa-reset <username>`
 - This is audited as a break-glass security event.
 
+Login flow sensitivity notes:
+- staged login data is TTL-bounded in process memory
+- staged password is not persisted to disk
+- staged secret is discarded on completion or invalidation
+- staged flow is source-IP and stage bound
+
 ## 4) Least privilege and role design
 
 - Use `read-only` for auditors/observers
@@ -86,6 +92,9 @@ Policy precedence:
 1. allowlist override
 2. mode + thresholds
 3. enforcement output
+
+Determinism note:
+- edge request handling is short-circuiting and deterministic; first terminal security decision ends evaluation.
 
 ## 9) Hard-block semantics
 

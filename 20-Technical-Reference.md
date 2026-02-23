@@ -45,6 +45,18 @@ flowchart LR
   E --> A[(Audit / LogCenter / external log targets)]
 ```
 
+## 1.3) Deterministic Decision Chain (Assurance Statement)
+
+For one incoming request, DomNex evaluates controls in a deterministic, short-circuit order:
+
+1. blocked IP check
+2. Threat Intel decision
+3. WAF temporary block check
+4. route/host-state/geo/auth/HA gates
+5. upstream forwarding
+
+If any step returns a terminal result (drop/deny/error), subsequent steps are not evaluated for that request.
+
 ## 1.2) Initialization Gate (First-Boot Security)
 
 DomNexDomain now supports an explicit uninitialized state for fresh installations.
@@ -87,6 +99,23 @@ Current controls include:
 - Traceable smart error pages and LogCenter correlation
 
 Residual risks remain (as with any edge product), especially around operator misconfiguration, broad network exposure, and external dependency trust.
+
+### 2.1) Formal Threat Escalation State Machine
+
+States:
+- `monitoring`
+- `watch`
+- `softblock_active`
+- `hardblock`
+- `rehabilitated` (cleanup terminal state in active TI tables)
+
+Transitions:
+- `monitoring -> watch`: external feed hit without behavior hit (`watch_boost`)
+- `monitoring|watch -> softblock_active`: `mode=auto_mode` and `level >= softMinLevel`
+- `monitoring|watch|softblock_active -> hardblock`: `mode=auto_mode` and `level >= hardLevel` (or hard promotion)
+- `softblock_active -> monitoring|watch`: soft block expires (`ban_until <= now`)
+- `hardblock -> watch`: long-idle lifecycle downgrade window reached
+- `monitoring|watch -> rehabilitated`: zero XP/level + idle cleanup window + no active block + not allowlisted
 
 ## 3) Privilege Separation Model
 
@@ -138,6 +167,32 @@ Observed edge behavior is currently mitigated by layered controls:
 - auditable block decisions and trace correlation
 
 Operationally, this is designed to reduce noise impact while preserving forensic visibility.
+
+## 6.1) Logging Scope Boundary
+
+In scope:
+- security and control-plane events (auth outcomes, policy denials, threat actions, SSH bastion auth/forward actions, route errors)
+- trace IDs for cross-correlation in LogCenter
+
+Out of scope:
+- full payload/body content logging
+- secret material logging (passwords, private keys, token plaintext)
+
+Operational note:
+- local/LAN-origin traffic is intentionally excluded from persisted traffic statistics to reduce distortion.
+
+## 6.2) Geo Decision Precision
+
+Country derivation precedence:
+1. trusted country header (only from configured trusted proxies)
+2. local GeoIP resolver fallback
+
+Policy semantics:
+- `allow`: deny if country is not in configured set
+- `deny`: deny if country is in configured set
+- `LOCAL` scope is exempt from geo blocking
+
+Accuracy depends on both dataset quality and trusted-proxy boundary correctness.
 
 ## 7) Source and Scope
 
