@@ -5,8 +5,13 @@
 Use per-user IP policy in `Users`:
 
 - define `IP Access CIDRs` for each admin/operator account that needs restricted source ranges
-- use `Disable IP check` only when explicitly required
+- use `Disable IP check` only when explicitly required and only with MFA-enabled user accounts
 - keep the admin bind endpoint internal when possible
+
+MFA coupling rule:
+
+- `Disable IP check` is rejected by backend validation if MFA is not enabled for that user.
+- Resetting user MFA automatically re-enables IP checks for that account.
 
 Optional runtime baseline:
 
@@ -25,6 +30,14 @@ Optional runtime baseline:
 - Rotate API tokens regularly
 - Never share credentials/tokens in chat, screenshots, or issue tickets
 - Prefer dedicated user accounts over shared admin credentials
+- Enforce MFA by role using `Settings -> MFA`
+- Store and protect recovery codes offline
+
+Break-glass recovery (local only):
+
+- If an admin account is locked out by MFA misconfiguration, use local shell:
+  - `domnexdomain mfa-reset <username>`
+- This is audited as a break-glass security event.
 
 ## 4) Least privilege and role design
 

@@ -48,7 +48,28 @@ Buttons for write actions are disabled in the UI, and server-side write endpoint
 - Set domain assignments
 - Reset passwords for other users (admin)
 - Change your own password
+- Per-user MFA enrollment in `My Account`
+- Admin-side MFA reset for managed users
 - Read-only users are intentionally limited to view workflows
+
+## MFA and IP policy coupling
+
+DomNexDomain enforces this rule server-side:
+
+- `Disable IP check` is allowed only for users with active MFA enrollment.
+- If MFA is reset/removed, `ip_check_disabled` is automatically forced back to `false`.
+
+This prevents non-MFA accounts from bypassing source IP policy.
+
+## MFA policy by role
+
+Global policy is configurable in `Settings -> MFA`:
+
+- require MFA for `admin`
+- require MFA for `domain-admin`
+- require MFA for `read-only`
+
+When enabled for a role, login requires MFA and non-enrolled users cannot complete login.
 
 ## Best practice
 
