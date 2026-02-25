@@ -55,6 +55,10 @@ This guide is intentionally written for non-technical users and operators who wa
   - full-width tabular log view
   - dynamic filters for high-volume investigations
   - trace-ID and source-IP oriented troubleshooting flow
+- `LogCenter` + `MetricCenter` are now merged into `Strategic Intel`:
+  - `Overview`, `Events`, `Telemetry`, `Geo`, `Investigations`, `Notifications`
+  - cleaner navigation for big-data operations
+  - geo map embedded directly in the `Geo` tab
 - Built-in edge WAF baseline:
   - automatic temporary block on unknown-host flood patterns
   - 15-minute TTL (no permanent auto-block)

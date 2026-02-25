@@ -1,16 +1,20 @@
 # Logs, Monitoring, and Health
 
-## LogCenter (formerly Audit Stream)
+## Strategic Intel (LogCenter + MetricCenter)
 
-`LogCenter` is the dedicated investigation workspace for audit/security events.
+`Strategic Intel` is the unified analytics workspace for events, telemetry, geo, investigations, and notifications planning.
 
 Design goals:
 
 - Full-width tabular visibility for high event volume
 - Fast triage with operational filters
 - Direct correlation from edge error page trace IDs to audit events
+- Clear separation by purpose:
+  - `Events` for log investigations
+  - `Telemetry` for traffic and operational metrics
+  - `Geo` for map-based analysis
 
-Table columns:
+`Events` table columns:
 
 - timestamp
 - severity level
@@ -58,7 +62,7 @@ Operator workflow:
 4. Paste trace ID into the LogCenter search field.
 5. Open matching `proxy.error.*` event and inspect source IP + metadata.
 
-## WAF visibility in LogCenter
+## WAF visibility in Strategic Intel Events
 
 The edge WAF baseline writes explicit audit actions:
 
@@ -78,7 +82,7 @@ Operational workflow:
 3. Check source IP and frequency.
 4. Escalate to manual block only if repeated after TTL expiry.
 
-## Threat Intel visibility (MetricCenter + Threat Intel view)
+## Threat Intel visibility (Strategic Intel + Threat Intel view)
 
 Threat Intel is managed in the dedicated `Threat Intel` UI section.
 
@@ -117,11 +121,11 @@ Feed policy note:
 - HA alerts only when backends are actually offline
 - Traffic snapshot (24h): requests, unique visitors, traffic out, geo blocks
 - Per-subdomain traffic gauges in subdomain settings
-- Security widgets and operational controls consolidated in `MetricCenter` (LogCenter remains focused on logs/investigation)
+- Security widgets and operational controls consolidated in `Strategic Intel`
 
-## MetricCenter
+## Strategic Intel Telemetry and Geo
 
-The `MetricCenter` menu provides request analytics focused on geography and distribution.
+The `Strategic Intel` menu provides request analytics focused on geography and distribution.
 
 Filters:
 
@@ -130,7 +134,13 @@ Filters:
 
 Views:
 
-- Geo request map via `Open Geo Map` modal with three modes:
+- `Telemetry` tab:
+  - top subdomains by request volume
+  - KPI/alert strip
+  - country/request quality analysis
+- `Geo` tab:
+  - embedded geo request map (no separate modal)
+  - three map modes:
   - `Historical`: aggregated request distribution
   - `Live Trace`: real-time incoming request points with 10s TTL (active only while map is open in live mode)
   - `Threat Intel Map`: active threat-intel geography by risk state
