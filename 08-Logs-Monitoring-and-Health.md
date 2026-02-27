@@ -44,6 +44,7 @@ Typical event classes:
 - security events (`proxy.waf.*`, IP block actions)
 - proxy/edge events (`proxy.error.*`)
 - control plane changes (`domain.*`, `host.*`, `settings.*`, `token.*`, `user.*`, `service.reload`)
+- resilience/maintenance changes (`network.public_ip.changed.auto`, `maintenance.reachability.changed`, `maintenance.cloudflare.domain_updated`, `maintenance.cloudflare.update_failed`)
 
 Threat Intel related classes:
 
@@ -122,6 +123,19 @@ Feed policy note:
 - Traffic snapshot (24h): requests, unique visitors, traffic out, geo blocks
 - Per-subdomain traffic gauges in subdomain settings
 - Security widgets and operational controls consolidated in `Strategic Intel`
+
+## DNS Maintenance and WAN-IP Resilience
+
+DomNex includes an automatic resilience loop for WAN/provider instability:
+
+- Public WAN IP sync every 10 minutes (plus immediate startup reconcile)
+- DNS maintenance every 1 minute for apex and subdomains
+- Cloudflare mismatch auto-reconcile (Apex, wildcard, and managed host FQDN records)
+
+Event behavior is intentionally change-driven:
+
+- status checks themselves are not emitted as periodic events
+- only transitions/fixes/failures are written to the audit stream
 
 ## Strategic Intel Telemetry and Geo
 

@@ -59,6 +59,11 @@ This guide is intentionally written for non-technical users and operators who wa
   - `Overview`, `Events`, `Telemetry`, `Geo`, `Investigations`, `Notifications`
   - cleaner navigation for big-data operations
   - geo map embedded directly in the `Geo` tab
+- Resilience upgrades after internet/provider drops:
+  - Public WAN IP sync now runs every 10 minutes and performs startup reconcile
+  - DNS maintenance worker runs every 1 minute for apex + subdomain reachability transitions
+  - automatic Cloudflare domain/host reconciliation on mismatch
+  - maintenance writes change events only (no periodic check spam)
 - Built-in edge WAF baseline:
   - automatic temporary block on unknown-host flood patterns
   - 15-minute TTL (no permanent auto-block)
