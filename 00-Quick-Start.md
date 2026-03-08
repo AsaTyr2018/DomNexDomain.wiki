@@ -43,6 +43,11 @@ Get one domain and one subdomain online quickly.
 - Open `https://<subdomain>.<your-domain>`
 - If the page loads, setup is complete
 
+## UX Note (Route Persistence)
+
+- The Web UI stores active menu/sub-tab route state in the URL hash.
+- Refresh keeps the current page context instead of jumping back to the default start page.
+
 ## Recommended next step
 
 - Enable `Auth Page` for sensitive services
