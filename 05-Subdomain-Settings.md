@@ -4,10 +4,18 @@ In `Subdomains` -> `Edit`, you can manage each subdomain in detail.
 
 ## A) General Routing
 
+- Set the subdomain connection profile:
+  - `HTTP` (default)
+  - `Streaming`
 - Change upstream URL
 - Enable `No TLS Verify` (for internal self-signed targets)
 - Enable/disable HA
 - Manage backend name + URL entries
+
+Note:
+- `Streaming` optimizes upstream proxy behavior for stream-like traffic.
+- Core security gates stay enabled regardless of profile.
+- If you need more profile types, open a GitHub `Issue` / `Feature request`.
 
 ## B) Auth Page (pre-access login page)
 
