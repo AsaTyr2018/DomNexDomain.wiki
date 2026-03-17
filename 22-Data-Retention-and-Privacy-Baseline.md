@@ -17,7 +17,8 @@ The retention worker runs automatically (daily) and purges old operational/secur
 - Traffic buckets: `30` days
 - Visitor hashes: `30` days
 - Threat intel matches/state: `60` days
-- Blocked IP table: `60` days
+- Blocked source lifecycle review window: `60` days
+- Trace timeline entries: `60` days
 - Login attempts: `30` days
 - Password reset tokens: `7` days
 
@@ -29,9 +30,11 @@ The retention worker runs automatically (daily) and purges old operational/secur
 - `host_visitors_daily`
 - `threat_intel_matches`
 - `threat_intel_ip_state` (non-permanent and no active ban)
-- `blocked_ips`
+- `trace_events`
 - `login_attempts`
 - `password_reset_tokens`
+
+`blocked_ips` is not blindly purged as a detached table anymore. Active blocked-source lifecycle is handled by Threat Intel rehabilitation/decay logic and the configured blocked-days policy.
 
 ## Operator guidance
 
@@ -42,7 +45,7 @@ The retention worker runs automatically (daily) and purges old operational/secur
 
 ## Verification
 
-- `retention.purge` events are written to LogCenter when records are removed.
+- `retention.purge` events are written to `Strategic Intel -> Events` when records are removed.
 - Settings are persisted in runtime config and survive service restarts.
 
 ## Legal responsibility

@@ -119,7 +119,7 @@ Fix:
 2. Confirm same fingerprint exists in DomNexDomain key list.
 3. Confirm key is linked to the correct bastion route.
 4. Force `IdentitiesOnly=yes`.
-5. Check `Threat Intel` / `LogCenter` for `ssh.bastion.auth.blocked` and related trace data.
+5. Check `Threat Intel` and `Strategic Intel -> Investigations` for `ssh.bastion.auth.blocked` and related trace data.
 
 ### `WARNING: UNPROTECTED PRIVATE KEY FILE!` (Windows)
 

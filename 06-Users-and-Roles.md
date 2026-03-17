@@ -21,8 +21,8 @@ Current UI behavior:
 
 ## What read-only users can do
 
-- Open all observer pages (Dashboard, MetricCenter, Domains, Subdomains, Logs)
-- Use filters/search in LogCenter
+- Open observer pages such as Dashboard, Strategic Intel, Domains, Subdomains, SSH Bastion, Threat Intel, Backup Center, and Settings
+- Use filters/search in `Strategic Intel`
 - Open links and inspect diagnostics/status
 - Logout
 

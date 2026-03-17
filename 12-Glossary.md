@@ -96,7 +96,7 @@ Branded edge response page with trace correlation while minimizing sensitive det
 
 ## Trace ID
 
-Correlation identifier for linking edge responses with LogCenter/audit entries.
+Correlation identifier for linking edge responses with `Strategic Intel` investigations and related audit entries.
 
 ## Trace Timeline
 

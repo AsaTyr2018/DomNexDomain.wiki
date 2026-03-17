@@ -16,8 +16,7 @@ DomNexDomain includes a built-in style system so operators can keep a consistent
 A profile update affects:
 
 - Dashboard
-- MetricCenter
-- LogCenter
+- Strategic Intel
 - login overlays
 - smart edge error pages
 
@@ -42,7 +41,7 @@ When using `Custom`, keep colors readable:
 
 - ensure text/background contrast is high enough
 - avoid near-identical border/background values
-- test Dashboard + LogCenter + error pages together after saving
+- test Dashboard + Strategic Intel + error pages together after saving
 
 ## Operational recommendation
 

@@ -1,6 +1,6 @@
 # API Usage Guide
 
-This page mirrors the practical API usage examples available in the Web UI (`API Docs` tab).
+This page mirrors the practical API usage examples exposed through the DomNex documentation experience and the current control-plane API.
 
 ## Authentication
 
@@ -70,11 +70,11 @@ curl -H "Authorization: Bearer $TOKEN" "$BASE/api/v1/domains"
 curl -H "Authorization: Bearer $TOKEN" "$BASE/api/v1/hosts"
 curl -H "Authorization: Bearer $TOKEN" "$BASE/api/v1/domains/<domainId>/live-check"
 
-# 4) Correlate via logs/audit stream
+# 4) Correlate via audit and investigations
 curl -H "Authorization: Bearer $TOKEN" "$BASE/api/v1/audit?limit=200"
 ```
 
-Tip: capture a trace ID from edge error pages and search for it in LogCenter / audit output for direct correlation.
+Tip: capture a trace ID from edge error pages and pivot it in `Strategic Intel -> Investigations` for direct correlation.
 
 ## Domain Actions
 

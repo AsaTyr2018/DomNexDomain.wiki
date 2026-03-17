@@ -62,7 +62,7 @@ Login flow sensitivity notes:
 
 - Monitor failed login events and unusual source IP patterns
 - Investigate unexpected config changes immediately
-- Track recurring `proxy.waf.*` and `threatintel.*` activity in LogCenter
+- Track recurring `proxy.waf.*` and `threatintel.*` activity in `Strategic Intel`
 
 ## 7) WAF baseline behavior (temporary by design)
 
@@ -85,7 +85,7 @@ Feed opt-in behavior:
 
 - Feeds are backend intelligence, not immediate block material
 - Feed-listed IPs are enforced only when they actually send traffic
-- First feed-only access uses `Watch boost` (Level 3) instead of direct hard block
+- First contact from a feed-listed or signature-matched source is raised into the watched band (Level 3) instead of direct hard block
 
 Policy precedence:
 
@@ -124,13 +124,13 @@ Smart edge error pages expose a trace ID directly to the requester.
 Use it as your primary correlation key:
 
 1. Copy trace ID from error page.
-2. Open LogCenter.
-3. Search trace ID with broad filters (`All`) first.
+2. Open `Strategic Intel -> Investigations`.
+3. Search/pivot trace ID with broad filters first.
 4. Narrow by namespace/action/source for root cause.
 
 ## 12) Enforce retention policy
 
 - Configure retention in `Settings -> Advanced` and keep it explicit.
 - Do not run with unlimited audit/traffic/threat history.
-- Validate periodic purge execution through `retention.purge` events in LogCenter.
+- Validate periodic purge execution through `retention.purge` events in `Strategic Intel -> Events`.
 - Keep backup retention aligned with database retention.

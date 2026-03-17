@@ -14,7 +14,7 @@ Baseline posture:
 - Admin access policy via per-user CIDR controls (with optional runtime fallback baseline)
 - Baseline threat protections enabled
 - Single upstream routing per subdomain
-- LogCenter enabled for investigation
+- Strategic Intel enabled for investigation
 
 Best for:
 

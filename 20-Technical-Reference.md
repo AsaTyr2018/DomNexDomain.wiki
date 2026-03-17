@@ -42,7 +42,7 @@ flowchart LR
   O --> E
   E --> C
   E --> M[(Metrics)]
-  E --> A[(Audit / LogCenter / external log targets)]
+  E --> A[(Audit / Strategic Intel / external log targets)]
 ```
 
 ## 1.3) Deterministic Decision Chain (Assurance Statement)
@@ -96,7 +96,7 @@ Current controls include:
 - Threat Intel (monitor/auto mode, allowlist-first)
 - WAF temporary block behavior for scanner patterns
 - Hard-block edge drop behavior
-- Traceable smart error pages and LogCenter correlation
+- Traceable smart error pages and Strategic Intel correlation
 
 Residual risks remain (as with any edge product), especially around operator misconfiguration, broad network exposure, and external dependency trust.
 
@@ -110,7 +110,7 @@ States:
 - `rehabilitated` (cleanup terminal state in active TI tables)
 
 Transitions:
-- `monitoring -> watch`: external feed hit without behavior hit (`watch_boost`)
+- `monitoring -> watch`: known threat boost signal (`signature.*` or external feed match)
 - `monitoring|watch -> softblock_active`: `mode=auto_mode` and `level >= softMinLevel`
 - `monitoring|watch|softblock_active -> hardblock`: `mode=auto_mode` and `level >= hardLevel` (or hard promotion)
 - `softblock_active -> monitoring|watch`: soft block expires (`ban_until <= now`)
@@ -172,7 +172,7 @@ Operationally, this is designed to reduce noise impact while preserving forensic
 
 In scope:
 - security and control-plane events (auth outcomes, policy denials, threat actions, SSH bastion auth/forward actions, route errors)
-- trace IDs for cross-correlation in LogCenter
+- trace IDs for cross-correlation in `Strategic Intel`
 
 Out of scope:
 - full payload/body content logging

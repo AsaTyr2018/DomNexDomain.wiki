@@ -1,6 +1,6 @@
 # Logs, Monitoring, and Health
 
-## Strategic Intel (LogCenter + MetricCenter)
+## Strategic Intel
 
 `Strategic Intel` is the unified analytics workspace for events, telemetry, geo, investigations, and notifications planning.
 
@@ -214,7 +214,7 @@ DomNexDomain includes retention controls in `Settings -> Advanced`.
 
 - Retention values are configurable per data domain (audit, traffic, visitor hashes, threat intel, blocked IPs, login attempts, password reset tokens).
 - A daily background job purges expired records.
-- Purge actions are auditable via `retention.purge` in LogCenter.
+- Purge actions are auditable via `retention.purge` in `Strategic Intel -> Events`.
 - Trace timeline entries are pruned after `60 days`.
 
 See: [Data Retention and Privacy Baseline](./22-Data-Retention-and-Privacy-Baseline)

@@ -12,7 +12,7 @@
 - [Subdomain Settings](./05-Subdomain-Settings)
 - [Dashboard Widget Guide](./25-Dashboard-Widget-Guide)
 - [UI Styles and Branding](./17-UI-Style-Profiles-and-Branding)
-- Access Control (Web UI): Users, Groups, Permission Matrix, API Tokens
+- [Access Control (Users, Groups, Permission Matrix, API Tokens)](./06-Users-and-Roles)
 - [Users and Roles](./06-Users-and-Roles)
 - [Identity Providers (LDAP + OIDC)](./26-Identity-Providers-LDAP-and-OIDC)
 - [API Tokens](./07-API-Tokens-and-Automation)

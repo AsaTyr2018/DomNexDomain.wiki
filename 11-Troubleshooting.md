@@ -11,7 +11,7 @@ Possible reasons:
 
 ## A.1) UI still shows old layout after update
 
-If you recently upgraded and still see old pages (for example old Audit Stream card view):
+If you recently upgraded and still see old pages (for example an older pre-Strategic-Intel layout):
 
 1. Force reload (`Ctrl + F5`).
 2. Retry in private/incognito window.
@@ -68,9 +68,9 @@ Use `journalctl -u domnexdomain -f` to watch progress in real time.
 If a user reports a DomNexDomain edge error page:
 
 1. Copy the trace ID from the error page.
-2. Open Web UI -> `Logs`.
-3. Search for the trace ID with all filters on `All`.
-4. Check the matching `proxy.error.*` event metadata (source IP, path, failure context).
+2. Open Web UI -> `Strategic Intel -> Investigations`.
+3. Paste the trace ID into the pivot field.
+4. Review the chronological flow/evidence/action timeline.
 
 ## H) Why does `All actions` mostly show proxy/WAF entries?
 
@@ -78,7 +78,7 @@ This usually means recent traffic volume is dominated by edge scanner noise.
 
 Checks:
 
-- Increase LogCenter time window (`24h`, `7d`, or `all`) to include broader history.
+- Increase `Strategic Intel -> Events` time window (`24h`, `7d`, or `all`) to include broader history.
 - Filter namespace to non-proxy domains (`auth`, `host`, `domain`, `settings`, `user`, `token`, `service`) to inspect control-plane actions.
 - Verify audit API limit is not set too low in the running version.
 

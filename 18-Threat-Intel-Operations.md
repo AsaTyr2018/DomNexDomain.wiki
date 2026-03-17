@@ -43,9 +43,7 @@ Soft block behavior:
 
 - Temporary block window is applied by policy state.
 - Soft block duration is an operator-controlled setting (`Soft Block Duration (minutes)` in Settings).
-- Decision transitions in UI:
-  - `Soft set`
-  - `Soft active`
+- Active soft-blocked sources are visible in `Watched`.
 
 Hard block behavior:
 
@@ -60,10 +58,9 @@ Hard block behavior:
 
 Threat Intel behavior is intentionally tunable from Settings:
 
-- Event threshold (`Event Threshold`)
-- Offender threshold (`Offender Threshold`)
 - Monitor/Soft/Hard level boundaries
 - Soft block duration (`minutes`)
+- feed/signature policy inputs
 
 This allows adapting policy to traffic reality without changing code.
 
@@ -98,7 +95,7 @@ Key transitions:
 
 - External threat feeds are stored as backend intelligence, not immediate enforcement.
 - A feed-listed IP is only acted on when it actually sends traffic to your edge.
-- On first real access with feed-only signal, the source enters `watch` with a Level 3 boost (`Watch boost`) rather than instant block.
+- On first real access with a feed-listed or signature-matched source, the source enters `watch` at Level 3 rather than instant block.
 - This keeps high-risk context while reducing false-positive permanent bans.
 
 This keeps repeat offenders visible longer and reduces premature rehabilitation.

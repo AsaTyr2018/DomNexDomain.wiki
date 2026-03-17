@@ -2,7 +2,7 @@
 
 Compact overview of active and completed workstreams.
 
-Validation status: reviewed and reconciled with current implementation on **February 23, 2026**.
+Validation status: reviewed and reconciled with current implementation on **March 17, 2026**.
 
 ## Planned
 
@@ -53,8 +53,9 @@ DomRoute vision (high-level):
 | External Identity Providers (LDAP + OIDC/OAuth2) | LDAP and OIDC are implemented in `Settings -> Identity Providers`, including role/group mapping (`admin`/`domain-admin`/`read-only`), external-user provisioning, and local break-glass fallback |
 | Smart Error Handling | Branded smart errors, trace IDs, HA/origin classification |
 | Rate Limit + Auto-Block Baseline | Unknown-host flood detection, 15m temp block, WAF audit events |
-| Threat Intel Foundation | Allowlist-first, 2-mode model, Events/Offenders/Blocked views, XP/Level/Tier, hard-block reconcile, edge hard-drop audit |
-| LogCenter + MetricCenter Split | Tabular investigation UX, dynamic filters, trace correlation, metrics consolidation |
+| Threat Intel Foundation | Allowlist-first, 2-mode model, `New`/`Watched`/`Blocked` views, XP/Level/Tier, hard-block reconcile, edge hard-drop audit |
+| Strategic Intel | Unified analytics workspace for events, telemetry, geo, trace investigations, and metrics consolidation |
+| Trace Investigations | Dedicated trace timeline store, first-contact flow capture, chronological `flow`/`evidence`/`action` reconstruction, 60-day trace retention |
 | UI Style System + Branding | Monolith/CyberMonolith/Custom profiles, consistent logo usage |
 | SSH Bastion Baseline | Dedicated listener path, key-route model, audit visibility |
 | Read-Only Role | Full observer mode, write/delete protections |
