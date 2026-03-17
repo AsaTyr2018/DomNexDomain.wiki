@@ -84,7 +84,7 @@ States:
 - `rehabilitated`
 
 Key transitions:
-- external feed-only hit -> `watch`
+- known feed or signature hit -> `watch`
 - level >= soft threshold in auto mode -> `softblock_active`
 - level >= hard threshold in auto mode -> `hardblock`
 - soft block expiry -> `monitoring|watch`
@@ -98,7 +98,7 @@ Key transitions:
 - On first real access with a feed-listed or signature-matched source, the source enters `watch` at Level 3 rather than instant block.
 - This keeps high-risk context while reducing false-positive permanent bans.
 
-This keeps repeat offenders visible longer and reduces premature rehabilitation.
+This keeps repeat high-risk sources visible longer and reduces premature rehabilitation.
 
 ## SSH Bastion integration
 
@@ -157,7 +157,7 @@ This is the recommended way to reconstruct why a source was watched, blocked, or
 1. Start in `Monitor only` for baseline collection.
 2. Build allowlist entries for known trusted scanners/agents.
 3. Switch to `Auto mode`.
-4. Review blocked/offender trends daily.
+4. Review `Watched` and `Blocked` trends daily.
 5. Keep manual hard blocks for confirmed abuse only.
 
 ## Troubleshooting notes
