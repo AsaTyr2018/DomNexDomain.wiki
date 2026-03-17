@@ -59,6 +59,7 @@ This guide is intentionally written for non-technical users and operators who wa
   - `Overview`, `Events`, `Telemetry`, `Geo`, `Investigations`, `Notifications`
   - cleaner navigation for big-data operations
   - geo map embedded directly in the `Geo` tab
+  - `Investigations` now pivots directly on trace IDs and shows chronological `flow`, `evidence`, and `action` entries
 - Resilience upgrades after internet/provider drops:
   - Public WAN IP sync now runs every 10 minutes and performs startup reconcile
   - DNS maintenance worker runs every 1 minute for apex + subdomain reachability transitions
@@ -70,11 +71,15 @@ This guide is intentionally written for non-technical users and operators who wa
 - Threat Intel management upgrades:
   - two policy modes: `Monitor only` and `Auto mode`
   - allowlist-first behavior across both modes
-  - XP/Level/Tier model with offender and blocked views
+  - XP/Level/Tier model with `New`, `Watched`, and `Blocked` views
   - feed intelligence is backend-first (no direct hard block on feed sync)
   - first real feed-only access enters `Watch boost` (Level 3) instead of instant block
   - hard blocks age into watch state after long inactivity for controlled lifecycle
   - hard-block requests are edge-dropped (`proxy.block.hard_drop`) instead of rendered as normal error pages
+- Trace collection upgrades:
+  - dedicated trace timeline store for reproducible investigations
+  - first-contact flow capture at the edge
+  - trace retention limited to `60 days` with automatic pruning
 - Retention controls in `Settings -> Advanced`:
   - configurable data retention per data domain
   - automatic daily purge job

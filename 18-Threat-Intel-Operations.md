@@ -7,8 +7,9 @@ This page explains how to operate DomNexDomain Threat Intel in production.
 - Allowlist-first
 - Two policy modes only
 - XP/Level/Tier classification
-- Consolidated offender/block views for high-volume traffic
+- Consolidated `New` / `Watched` / `Blocked` views for high-volume traffic
 - Cross-protocol signal path (HTTP/HTTPS edge + SSH bastion auth/forward denies)
+- Direct trace pivot into `Strategic Intel -> Investigations`
 
 ## Policy modes
 
@@ -121,21 +122,38 @@ This gives one shared abuse state across web and SSH entry points.
 
 1. Open `Threat Intel`.
 2. Verify policy mode and sync interval.
-3. Review `Events` for repeated activity.
-4. Review `Offenders` for burst behavior.
-5. Open `Blocked` modal for consolidated blocked state.
-6. Use `Allow` overrides only for verified false positives.
+3. Review `New` for low-band, newly observed sources.
+4. Review `Watched` for Level `3` to `< hard level` entries.
+5. Review `Blocked` for active hard blocks.
+6. Pivot by trace into `Strategic Intel -> Investigations` when the exact decision path matters.
+7. Use `Allow` overrides only for verified false positives.
 
-## Decision badges
+## View model
 
-Compact UI labels:
+- `New`
+  - Level `0` to `<3`
+  - contains sources that are noisy enough to be tracked, but not yet in the watched band
+- `Watched`
+  - Level `3` to `< hard level`
+  - includes watch-level sources, soft-block states, and rehabilitated hard blocks returned to Level 3
+- `Blocked`
+  - active hard blocks at the configured hard level
+  - these remain visible until retention-driven rehabilitation or manual release
 
-- `Monitor`
-- `Soft set`
-- `Soft active`
-- `Hard set`
-- `Hard active`
-- `Watch boost`
+Sources that fully decay and rehabilitate fall out of all three lists.
+
+## Trace correlation
+
+Every visible Threat Intel table row should be treated as an investigation entry point.
+
+- Each list exposes at least one trace ID.
+- The trace can be opened directly in `Strategic Intel -> Investigations`.
+- Investigations then shows:
+  - `flow` entries
+  - `evidence` entries
+  - `action` entries
+
+This is the recommended way to reconstruct why a source was watched, blocked, or later rehabilitated.
 
 ## Recommended operating pattern
 
@@ -148,3 +166,5 @@ Compact UI labels:
 ## Troubleshooting notes
 
 - For LAN/hairpin tests, some detections may be intentionally bypassed as internal traffic.
+- Feed-listed IPs do not create action unless they actually touch the edge.
+- Trace timelines are retained for `60 days`, then pruned automatically.

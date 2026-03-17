@@ -98,6 +98,26 @@ Branded edge response page with trace correlation while minimizing sensitive det
 
 Correlation identifier for linking edge responses with LogCenter/audit entries.
 
+## Trace Timeline
+
+Chronological reconstruction of one request or security flow across `flow`, `evidence`, and `action` entries.
+
+## Flow Event
+
+Trace event generated directly by DomNexDomain runtime logic, starting at first contact on the edge and ending at request completion or terminal deny/drop/error.
+
+## Evidence Event
+
+Trace event generated when Threat Intel records a classification input or decision-carrying signal.
+
+## Action Event
+
+Trace event derived from retained audit actions that carry the same trace ID.
+
+## Investigations
+
+Strategic Intel tab used to pivot by trace ID, IP, host, or related evidence and reconstruct the exact decision path.
+
 ## Source Scope
 
 Request origin class (for example internal/LAN vs external/internet) used in policy context.
