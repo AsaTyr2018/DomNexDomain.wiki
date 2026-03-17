@@ -46,6 +46,7 @@ After initial setup/login, verify in `Settings`:
 
 - Add at least one additional admin account
 - Configure `read-only` users for auditors/operators who must not mutate state
+- Review `Access Control` for user, group, permission, and API token governance
 - Review Threat Intel mode (`Monitor only` vs `Auto mode`)
 - Configure external log forwarding if needed
 

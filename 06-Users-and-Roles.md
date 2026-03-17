@@ -44,6 +44,8 @@ Buttons for write actions are disabled in the UI, and server-side write endpoint
 
 ## UI features
 
+Manage these functions in `Access Control -> Users`.
+
 - Create users
 - Set domain assignments
 - Reset passwords for other users (admin)

@@ -20,6 +20,11 @@ This guide is intentionally written for non-technical users and operators who wa
 - [Subdomain Settings (HA, Auth Page, GeoIP, Maintenance/Disable)](./05-Subdomain-Settings)
 - [Dashboard Widget Guide](./25-Dashboard-Widget-Guide)
 - [UI Style Profiles and Branding](./17-UI-Style-Profiles-and-Branding)
+- Access Control in the Web UI now consolidates:
+  - users
+  - groups
+  - permission matrix
+  - API tokens
 - [Users and Roles](./06-Users-and-Roles)
 - [Identity Providers (LDAP + OIDC)](./26-Identity-Providers-LDAP-and-OIDC)
 - [API Tokens and Automation](./07-API-Tokens-and-Automation)

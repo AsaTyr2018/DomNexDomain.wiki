@@ -6,13 +6,15 @@ Use API tokens for scripts, CI/CD, and external automation.
 
 ## Token creation
 
-In `API Management`:
+In `Access Control -> API Tokens`:
 
 - Name
 - Role (`admin`, `operator`, `read-only`)
 - Permissions (global/domain/system read/write)
 - Optional domain scope
 - Expiration (TTL)
+- Token inventory with revoke controls
+- Last-used visibility for operational review
 
 Note:
 
