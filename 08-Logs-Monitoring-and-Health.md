@@ -62,8 +62,9 @@ Operator workflow:
 1. Copy trace ID from the error page.
 2. Open `Strategic Intel -> Investigations`.
 3. Paste the trace ID into the pivot field.
-4. Review the chronological timeline.
-5. Use `Events` only when broader environment context is needed.
+4. Review the case summary and `Escalation Chain`.
+5. Review the chronological timeline.
+6. Use `Events` only when broader environment context is needed.
 
 ## Investigations and Trace Timeline
 
@@ -76,6 +77,7 @@ It is designed to answer:
 - which evidence was collected
 - which action or block decision was taken
 - how the request ended
+- which prior contacts from the same source led into the current decision
 
 Timeline sources:
 
@@ -90,6 +92,18 @@ Timeline sources:
   - Threat Intel matches with XP / Level / Tier / decision metadata
 - `action`
   - retained audit events that carry the same trace ID
+
+Escalation case view:
+
+- `Investigations` does not stop at the isolated current trace.
+- When a trace is opened, DomNex derives an `Escalation Chain` for the same source IP across the surrounding contact window.
+- This chain shows:
+  - prior trace IDs
+  - host/path progression
+  - signal/feed progression
+  - decision per contact
+  - XP / Level / Tier progression
+- This is the primary way to explain why a request was watched, soft-blocked, or hard-blocked.
 
 Retention:
 

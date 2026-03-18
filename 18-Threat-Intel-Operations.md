@@ -146,6 +146,8 @@ Every visible Threat Intel table row should be treated as an investigation entry
 - Each list exposes at least one trace ID.
 - The trace can be opened directly in `Strategic Intel -> Investigations`.
 - Investigations then shows:
+  - case summary for the current trace
+  - related prior contacts from the same source IP (`Escalation Chain`)
   - `flow` entries
   - `evidence` entries
   - `action` entries
